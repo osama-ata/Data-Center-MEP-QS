@@ -1,0 +1,156 @@
+---
+status: sourced
+target: book/volume-6/21-variation-governance-change-control-claims.qmd
+under: "## Time Impact Analysis (TIA) and extension of time (EOT) commercial valuations under FIDIC Silver Book Sub-Clause 8.4/8.5"
+sources:
+  - fidic2017yellow
+  - fidic2017silver
+  - scl2017protocol
+  - rics2024delaydamages
+  - rics2024acceleration
+  - rics2024commercialmgmt
+  - spire2026preconrisks
+  - hka2026aidisputes
+  - fenwick2026dcdelay1
+  - gupta2026ttspeedtax
+owner: antigravity
+---
+
+### Critical Path Method (CPM), total float, and delay impact modeling
+
+Establishing an Extension of Time (EOT) requires demonstrating through a logic-linked Critical Path Method (CPM) programme that an Employer-risk event consumes available **total float** and pushes the contractual completion date [@scl2017protocol; @spire2026preconrisks]. On data center MEP fit-outs, baseline schedules must explicitly model long-lead equipment procurement, off-site fabrication, Permanent Power On (PPO), Level 3–4 pre-commissioning, and Level 5 Integrated Systems Testing (IST) so float ownership and critical-path shifts are auditable [@spire2026preconrisks].
+
+The executable Python model below demonstrates a forward pass, backward pass, total float calculation, and multi-event delay impact on an illustrative Data Hall MEP fit-out network (all links finish-to-start with zero lag; illustrative inputs only, with no region or date implied):
+
+```{python}
+#| label: tbl-cpm-float-calculator
+#| tbl-cap: "Illustrative Data Hall MEP CPM Forward/Backward Pass"
+
+# Illustrative baseline network: (dur_days, [predecessors], fixed_es)
+base = {
+    "A_Contain": (20, [], 0),
+    "B_CHW_Pip": (25, [], 0),
+    "C_LV_Cabl": (15, ["A_Contain"], 0),
+    "D_CHW_Tst": (10, ["B_CHW_Pip"], 0),
+    "E_PermPwr": (0,  [], 40),
+    "F_CRAH_In": (10, ["B_CHW_Pip"], 0),
+    "G_PreCxL3": (10, ["C_LV_Cabl", "D_CHW_Tst", "E_PermPwr",
+                       "F_CRAH_In"], 0),
+    "H_IST_L5":  (15, ["G_PreCxL3"], 0),
+}
+
+def solve_cpm(net):
+    es, ef = {}, {}
+    for k, (d, preds, fix) in net.items():
+        es[k] = max([ef[p] for p in preds], default=0)
+        es[k] = max(es[k], fix)
+        ef[k] = es[k] + d
+    proj = max(ef.values())
+    succ = {k: [] for k in net}
+    for k, (_, preds, _) in net.items():
+        for p in preds:
+            succ[p].append(k)
+    ls, lf = {}, {}
+    for k in reversed(list(net.keys())):
+        d = net[k][0]
+        lf[k] = min([ls[s] for s in succ[k]], default=proj)
+        ls[k] = lf[k] - d
+    tf = {k: ls[k] - es[k] for k in net}
+    return es, ef, ls, lf, tf, proj
+
+es, ef, ls, lf, tf, proj = solve_cpm(base)
+print(f"{'Activity':<10} {'Dur':>3} {'ES':>3} {'EF':>3} "
+      f"{'LS':>3} {'LF':>3} {'TF':>3} {'Crit'}")
+print("-" * 44)
+for k, (d, _, _) in base.items():
+    cr = "YES" if tf[k] == 0 else "no"
+    print(f"{k:<10} {d:>3} {es[k]:>3} {ef[k]:>3} "
+          f"{ls[k]:>3} {lf[k]:>3} {tf[k]:>3} {cr}")
+print("-" * 44)
+print(f"Baseline completion: Day {proj}")
+
+# Impacted scenario: F_CRAH_In -> 22d (Employer), A -> 28d (Contr.),
+# E_PermPwr -> Day 45 (Employer utility)
+imp = dict(base)
+imp["F_CRAH_In"] = (22, ["B_CHW_Pip"], 0)
+imp["A_Contain"] = (28, [], 0)
+imp["E_PermPwr"] = (0,  [], 45)
+_, ef2, _, _, _, proj2 = solve_cpm(imp)
+print(f"Impacted completion: Day {proj2} (Net EOT: {proj2-proj}d)")
+print(f"Path ends -> C:{ef2['C_LV_Cabl']}d  D:{ef2['D_CHW_Tst']}d  "
+      f"E:{ef2['E_PermPwr']}d  F:{ef2['F_CRAH_In']}d")
+```
+
+In the impacted scenario above, the Contractor's late containment delivery extends Path A–C by 8 days from its baseline finish of Day 35 to Day 43 (3 days beyond the original Day 40 gate), while the Employer's utility delay moves Path E to Day 45 and the Employer's revised CRAH layout pushes Path B–F to Day 47. Because Path A–C finishes on Day 43—four days *before* the new critical gate at Day 47—the Contractor's delay is non-critical and does not create true concurrency over the 7-day critical extension (Day 65 to Day 72) [@scl2017protocol].
+
+### Concurrent delay under FIDIC 2017 and the SCL Delay and Disruption Protocol
+
+While FIDIC 1999 is silent on **concurrent delay**, **FIDIC 2017 Sub-Clause 8.5** (in both Yellow and Silver Books) includes an express provision: where a Contractor-caused delay runs concurrently with an Employer-caused delay, EOT entitlement is assessed in accordance with the rules stated in the Special Provisions, or—if none are stated—as appropriate taking due regard of all relevant circumstances [@fidic2017yellow; @fidic2017silver]. Where contracts are silent or defer to industry methodology, practitioners commonly reference the **SCL Delay and Disruption Protocol (2nd Edition, 2017)** [@scl2017protocol]. Under the SCL Protocol's test, true concurrent delay occurs where an Employer-risk delay event and a Contractor-risk delay event are both effective causes of delay to completion [@scl2017protocol]. Under the SCL Protocol's recommended approach:
+
+* **Extension of Time (EOT):** Where true concurrency exists, the Contractor's concurrent delay should not reduce any EOT otherwise due for the Employer-risk event, protecting the Contractor from Delay Damages during the concurrent period [@scl2017protocol; @rics2024delaydamages].
+* **Prolongation Cost:** The Contractor is **not** entitled to recover prolongation costs for the concurrent period unless it can separate additional costs that were caused solely by the Employer-risk event and would not have been incurred anyway because of its own delay [@scl2017protocol].
+
+### Prolongation costs and Head Office Overheads (Emden formula)
+
+For compensable (non-concurrent) Employer-caused critical delay, prolongation quantum comprises two distinct components: **time-related site overheads** (staff, site facilities, welfare, plant standing) and, where substantiated, **Head Office Overheads (HOO)** [@scl2017protocol; @rics2024commercialmgmt]. Under the **Emden formula** (using the contractor's audited company-wide head-office overhead and profit percentage $h$ rather than the tender allowance), unabsorbed HOO is estimated as:
+
+$$\text{HOO}_{\text{Emden}} = \frac{h}{100} \times \frac{C_{\text{contract}}}{T_{\text{contract}}} \times D_{\text{delay}}$$ {#eq-emden-hoo}
+
+The Python cell below illustrates the arithmetic using currency-neutral, non-market inputs (no region or date implied):
+
+```{python}
+#| label: tbl-prolongation-emden-calculator
+#| tbl-cap: "Illustrative Site Prolongation and Emden HOO Model"
+
+# Illustrative commercial inputs (currency-neutral units)
+site_staff_mo = 180_000   # time-related site staff / month
+site_fac_mo   = 45_000    # site facilities & welfare / month
+contract_sum  = 24_000_000
+contract_days = 365
+hoo_pct       = 8.0       # audited company HOO & profit (%)
+delay_days    = 7         # compensable critical delay (days)
+
+site_daily = (site_staff_mo + site_fac_mo) / 30.0
+site_prol  = site_daily * delay_days
+hoo_daily  = (hoo_pct / 100.0) * (contract_sum / contract_days)
+hoo_emden  = hoo_daily * delay_days
+
+print(f"{'Cost Component':<28} {'Daily Rate':>12} {'7-Day Total':>14}")
+print("-" * 56)
+print(f"{'Time-related site overheads':<28} {site_daily:>12,.2f} "
+      f"{site_prol:>14,.2f}")
+print(f"{'Head office OH (Emden 8%)':<28} {hoo_daily:>12,.2f} "
+      f"{hoo_emden:>14,.2f}")
+print("-" * 56)
+print(f"{'Combined illustrative total':<28} "
+      f"{site_daily + hoo_daily:>12,.2f} "
+      f"{site_prol + hoo_emden:>14,.2f}")
+```
+
+In commercial audits, certifiers and quantum experts routinely challenge both calculations on four grounds [@scl2017protocol; @rics2024commercialmgmt]:
+
+1. **Time-related vs. fixed/task-related site costs:** Challenging whether claimed preliminaries were genuinely time-related and incurred *during the actual period of delay* (rather than averaged from tender preliminaries) and whether staff could have been redeployed [@scl2017protocol].
+2. **Actual cost substantiation:** Requiring payroll records, leases, and invoices rather than theoretical monthly bill rates [@scl2017protocol].
+3. **Proof of head-office under-recovery:** Formulaic HOO claims (Emden, Hudson, or Eichleay) are routinely challenged unless the contractor demonstrates actual unabsorbed overhead or lost opportunity to recover overhead from other turnover during the delay—not merely running a formula mechanically [@rics2024commercialmgmt; @scl2017protocol].
+4. **Double recovery of overhead and profit:** Deducting any overhead and profit already recovered through priced Variations executed during the same period [@scl2017protocol].
+
+### Instructed versus constructive acceleration
+
+Because daily Delay Damages rarely compensate hyperscale owners for lost megawatt revenue, employers frequently demand schedule recovery rather than granting an EOT [@gupta2026ttspeedtax; @rics2024acceleration]. RICS guidance distinguishes **instructed acceleration** (an express contractual instruction to finish earlier or recover excusable delay, priced and agreed in advance) from **constructive acceleration** (where an employer refuses a valid EOT while threatening Delay Damages, forcing the contractor to accelerate) [@rics2024acceleration]. To protect cost recovery, the contractor should secure a signed acceleration agreement defining the target milestone, lump-sum or auditable cost buildup (overtime premiums, additional shift supervision, expedited air freight, productivity-loss allowance), and express relief from LDs if external dependencies slip [@rics2024acceleration].
+
+### Auditing subcontractor prolongation and disruption claims
+
+When specialist MEP or Building Automation Systems (BAS/BMS) subcontractors submit prolongation or disruption claims—frequently triggered by late-stage white-space trade stacking or skilled-labour shortages—the main contractor separates **prolongation** (time-related cost tied to critical-path delay) from **disruption** (loss of labour productivity on impacted work fronts) [@scl2017protocol; @hka2026aidisputes; @fenwick2026dcdelay1]. Defensible auditing rejects "global" or "total-cost" claims and evaluates productivity loss via a **Measured Mile** comparison against unimpacted zones using contemporaneous biometric man-hour logs and earned-value output [@scl2017protocol; @rics2024commercialmgmt].
+
+### Subcontractor baseline programme acceptance checklist
+
+Before accepting a specialist MEP subcontractor's baseline programme, the commercial and planning teams verify eight core items [@spire2026preconrisks; @scl2017protocol; @rics2024commercialmgmt]:
+
+1. **Contractual milestone alignment:** Contractual start, sectional handovers, Permanent Power On (PPO), and completion dates match the subcontract.
+2. **Logic integrity:** Fully logic-linked network with no unexplained open ends, excessive hard constraints, or arbitrary negative lags.
+3. **Critical path realism:** Clear critical path running through electrical/mechanical plantroom dry-in, energisation, flushing, and Level 3–5 commissioning [@spire2026preconrisks].
+4. **Long-lead procurement & FAT visibility:** Explicit submittals, approval windows, factory manufacturing, witnessed FAT, and shipping durations for major plant [@spire2026preconrisks].
+5. **Employer & main-contractor dependencies:** Clear identification of access dates, OFCI delivery dates, civil/structural handover, and utility energisation milestones.
+6. **Float and calendar transparency:** Explicit working-day calendars (holidays, shift patterns, GCC summer midday work restrictions) and documented float ownership rules [@spire2026preconrisks].
+7. **Resource and cost loading:** Realistic gang sizes, man-hour histograms, and S-curve alignment with the subcontract valuation schedule [@rics2024commercialmgmt].
+8. **Design and authority approval windows:** Realistic durations for LOD 350–400 shop drawings, BIM clash coordination, and civil defence / utility inspections.

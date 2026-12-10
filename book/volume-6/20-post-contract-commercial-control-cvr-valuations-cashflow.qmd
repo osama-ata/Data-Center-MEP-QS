@@ -1,0 +1,22 @@
+---
+description: "Chapter 20: Post-contract commercial control including monthly Cost-Value Reconciliation (CVR), Cost-to-Complete (CTC) forecasting, interim valuations and payment notices, cash flow management, and offsite prefabrication vesting controls."
+categories: ["Volume VI", "Commercial Control", "CVR", "Interim Valuations", "Cash Flow"]
+---
+
+# Post-Contract Commercial Control: CVR, Interim Valuations, and Cash Flow {#sec-post-contract-commercial-control}
+
+## Monthly Cost-Value Reconciliation (CVR) and Cost-to-Complete (CTC) forecasting
+
+Post-contract commercial governance centers on periodic reconciliation of committed and accrued project costs against certified earned value to monitor forecast final margins and isolate cost erosion early across specialist MEP packages [@rics2021nrm2].
+
+## Interim valuations, payment certification, and retention governance
+
+Regular interim applications and payment certificates relieve contractor working-capital exposure across multi-year data center builds, reconciling executed works, approved variations (@sec-variation-governance-claims), and contractual retention deductions (@sec-handover-final-accounts) [@fidic2017silver; @rics2021nrm2].
+
+## Offsite prefabrication and materials-off-site commercial controls
+
+High-density data center delivery relies heavily on off-site modular fabrication and long-lead OEM plant (@sec-vendor-package-procurement). Commercial controls for materials off-site require vesting certificates, dedicated transit and storage insurance, milestone payment schedules, and reconciliation checks against site valuations to prevent double-counting [@fidic2017silver; @rics2021nrm2].
+
+## Cash flow forecasting and working-capital management
+
+Aligning S-curve cash flow forecasts with contractual payment cycles, valuation cut-offs, and supply-chain commitments protects project liquidity from mobilization through Level 5 [IST]{.gls} (@sec-five-level-commissioning) [@fidic2017silver].

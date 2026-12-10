@@ -54,12 +54,14 @@ book:
     - part: volume-6/index.qmd
       chapters:
         - volume-6/18-vendor-package-management-procurement-strategy.qmd
-        - volume-6/19-variation-governance-change-control-claims.qmd
+        - volume-6/19-contract-administration-particular-conditions-statutory-governance.qmd
+        - volume-6/20-post-contract-commercial-control-cvr-valuations-cashflow.qmd
+        - volume-6/21-variation-governance-change-control-claims.qmd
     - part: volume-7/index.qmd
       chapters:
-        - volume-7/20-the-five-level-commissioning-commercial-framework.qmd
-        - volume-7/21-temporary-commissioning-infrastructure-power-utilities.qmd
-        - volume-7/22-handover-final-accounts-operational-transition.qmd
+        - volume-7/22-the-five-level-commissioning-commercial-framework.qmd
+        - volume-7/23-temporary-commissioning-infrastructure-power-utilities.qmd
+        - volume-7/24-handover-final-accounts-operational-transition.qmd
     - glossary.qmd
     - references.qmd
 

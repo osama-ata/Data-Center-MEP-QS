@@ -1,8 +1,8 @@
 ---
-description: "Volume VI overview: Procurement Execution, Subcontract Management, Supply Chain Risk, and FIDIC Silver Book Variation/Claims Governance."
-categories: ["Volume VI", "Procurement", "Subcontracts", "Claims Management"]
+description: "Volume VI overview: Procurement Strategy, Contract Administration, Particular Conditions, Post-Contract Commercial Control (CVR, Valuations, Cash Flow), and FIDIC Variation/Claims Governance."
+categories: ["Volume VI", "Procurement", "Contract Administration", "Commercial Control", "Claims Management"]
 ---
 
-# Volume VI: Procurement Execution, Subcontract Management, and Supply Chain
+# Volume VI: Procurement, Contracts, Commercial Control, and Claims Management
 
-This volume focuses on vendor package RFQ development, commercial bid leveling across Incoterms 2020 and warranty boundaries, factory capacity reservation fees, post-award Engineering Change Notices (ECNs), FIDIC Silver Book Time Impact Analysis (TIA), and PUE performance liquidated damages.
+This volume covers vendor package RFQ development, commercial bid leveling, and subcontract buyout; FIDIC contract administration, Particular Conditions risk review, securities, and statutory governance; post-contract financial control (CVR, CTC forecasting, interim valuations, offsite prefabrication vesting, and cash flow); and variation governance, Time Impact Analysis (TIA), liquidated damages, and claims resolution.

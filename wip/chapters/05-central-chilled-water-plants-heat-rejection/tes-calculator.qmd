@@ -1,0 +1,48 @@
+---
+status: sourced
+target: book/volume-2/05-central-chilled-water-plants-heat-rejection.qmd
+under: "## Thermal Energy Storage (TES) systems: Stratified chilled water tanks, phase-change storage, and emergency ride-through quantification"
+sources: [uptime2018tier, ashrae2021tc99, rics2021nrm2]
+owner: antigravity
+---
+
+Evaluating @eq-tes-volume across typical chiller restart and ride-through durations illustrates how widening the chilled-water temperature differential ($\Delta T_{\text{chw}}$) compresses steel vessel volume and structural pad footprint, as tabulated in @tbl-tes-ride-through-calculator [@uptime2018tier; @ashrae2021tc99; @rics2021nrm2].
+
+```{python}
+#| label: tbl-tes-ride-through-calculator
+#| tbl-cap: "Executable Python Calculator: Stratified Chilled-Water TES Ride-Through Tank Volume vs. IT Load and Chilled-Water Delta-T"
+
+def tes_tank_volume(
+    it_load_mw=20.0,
+    ride_min=8.0,
+    delta_t_k=8.0,
+    rho_kg_l=1.0,
+    cp_kj_kg_k=4.186,
+    eta_strat=0.88,
+):
+    q_kw = it_load_mw * 1000.0
+    t_sec = ride_min * 60.0
+    vol_l = (q_kw * t_sec) / (
+        rho_kg_l * cp_kj_kg_k * delta_t_k * eta_strat
+    )
+    return vol_l, vol_l / 1000.0
+
+hdr = (
+    f"{'MW':<5} | {'Min':<4} | {'dT (K)':<6} | "
+    f"{'Net Vol (L)':<12} | {'Tank (m3)'}"
+)
+print(hdr)
+print("-" * len(hdr))
+for mw, mins, dt in [
+    (10.0, 6.0, 6.0),
+    (20.0, 6.0, 6.0),
+    (20.0, 6.0, 10.0),
+    (20.0, 12.0, 10.0),
+    (40.0, 12.0, 10.0),
+]:
+    v_l, v_m3 = tes_tank_volume(mw, mins, dt)
+    print(
+        f"{mw:<5.0f} | {mins:<4.0f} | {dt:<6.1f} | "
+        f"{v_l:<12,.0f} | {v_m3:,.1f}"
+    )
+```

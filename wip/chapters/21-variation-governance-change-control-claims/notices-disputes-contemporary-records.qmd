@@ -1,0 +1,71 @@
+---
+status: sourced
+target: book/volume-6/21-variation-governance-change-control-claims.qmd
+under: "## Commercial impact of design iteration: Managing addenda during the bid phase and post-award Engineering Change Notices (ECNs)"
+sources:
+  - fidic1999yellow
+  - fidic2017yellow
+  - fidic2017silver
+  - rics2025valuingchange
+  - rics2012conflict
+  - rics2024commercialmgmt
+  - scl2017protocol
+  - harland2026rimkus
+owner: antigravity
+---
+
+### FIDIC claim notice time limits (1999 Sub-Clause 20.1 vs. 2017 Sub-Clause 20.2)
+
+Under **FIDIC 1999 Sub-Clause 20.1**, strict time-bar mechanics govern every contractor entitlement to an Extension of Time or additional payment [@fidic1999yellow]. **FIDIC 2017 Sub-Clause 20.2** retains the 28-day notice rule but applies it symmetrically to both Employer and Contractor claims while introducing a formal validity-objection filter for late notices [@fidic2017yellow; @fidic2017silver]. @tbl-fidic-notice-comparison contrasts the procedural timelines across both editions.
+
+| Procedural Step | FIDIC 1999 (Sub-Clause 20.1) | FIDIC 2017 (Sub-Clause 20.2) |
+| :--- | :--- | :--- |
+| **Notice of Claim** | Within **28 days** after the Contractor became aware (or should have become aware) of the event or circumstance [@fidic1999yellow]. | Within **28 days** of awareness (applies to both Contractor and Employer claims, Sub-Clause 20.2.1) [@fidic2017yellow; @fidic2017silver]. |
+| **Consequence of Late Notice** | Strict condition precedent: Contractor loses entitlement to EOT and additional payment, and the Employer is discharged from liability [@fidic1999yellow]. | Engineer/ER must give notice within **14 days** if challenging timeliness; otherwise the late notice is deemed valid (Sub-Clause 20.2.2). If a Party disagrees with a deemed-valid notice, the Engineer reviews the circumstances—including whether the other Party would be prejudiced—when determining the Claim under Sub-Clause 20.2.5 (via Sub-Clause 3.7) [@fidic2017yellow]. |
+| **Fully Detailed Claim** | Within **42 days** after awareness (or another agreed period), with interim monthly updates for continuing events [@fidic1999yellow]. | Within **84 days** after awareness (Sub-Clause 20.2.4), including contractual basis, full particulars, and quantum [@fidic2017yellow]. |
+| **Engineer / ER Response** | Approval or disapproval with detailed comments within **42 days** after receiving the claim or further particulars [@fidic1999yellow]. | Agreement or fair determination under Sub-Clause 3.7 within **42 days** (consultation) plus **42 days** (determination) [@fidic2017yellow]. |
+
+: FIDIC 1999 Sub-Clause 20.1 vs. FIDIC 2017 Sub-Clause 20.2 Claim Time Limits {#tbl-fidic-notice-comparison}
+
+Because site and project management teams prioritize physical installation over contractual correspondence, enforcing notice discipline requires embedding weekly commercial-site trigger reviews, a live early-warning register, and pre-approved notice templates so site engineers escalate verbal changes, late OFCI arrivals, or drawing revisions within days rather than months [@rics2024commercialmgmt].
+
+### Variation versus Claim and "design development" pushback
+
+In commercial administration, a **Variation** (Clause 13) is a formal, contractually instructed change to the Works or Employer's Requirements (for example, relocating CRAH units and adding chilled-water distribution to serve an expanded data-hall rack layout) [@fidic1999yellow; @rics2025valuingchange]. A **Claim** (Clause 20) is an assertion of entitlement to EOT and/or additional Cost arising from a breach, prevention, or contractually allocated risk event (for example, delayed utility permanent power or late delivery of Owner-Furnished switchgear) [@fidic1999yellow; @fidic2017silver].
+
+Under lump-sum Design & Build contracts, employers and engineers frequently characterize revised drawings as *"coordination updates"* or *"design development"* carrying no time or cost impact. The MEP-QS resolves this pushback by benchmarking the revised drawing directly against the **Base Date Employer's Requirements**: any change that alters functional capacity, rack layout, redundancy topology, or already-installed/ordered permanent works constitutes a Variation—entitling the contractor to direct re-measurement delta, abortive demolition/rework costs, and verified non-cancellable OEM restocking or cancellation charges [@rics2025valuingchange; @harland2026rimkus].
+
+### Dispute escalation route (Sub-Clauses 3.5 and 20.4–20.6)
+
+Where commercial negotiation stalls, **FIDIC 1999** prescribes a tiered escalation sequence before arbitration [@fidic1999yellow]:
+
+1. **Engineer's Determination (Sub-Clause 3.5):** The Engineer consults both parties to reach agreement; failing agreement, the Engineer makes a fair determination in accordance with the Contract, which is binding unless revised under Clause 20 [@fidic1999yellow].
+2. **Dispute Adjudication Board — DAB (Sub-Clause 20.4):** Either party refers the dispute in writing to the DAB, which must issue a reasoned decision within **84 days** of receipt. Either party dissatisfied with the DAB decision must issue a **Notice of Dissatisfaction (NOD)** within **28 days**; otherwise the decision becomes final and binding [@fidic1999yellow].
+3. **Amicable Settlement (Sub-Clause 20.5):** Where a valid NOD is given, the parties must attempt amicable settlement; arbitration cannot commence until **56 days** after the NOD [@fidic1999yellow].
+4. **Arbitration (Sub-Clause 20.6):** Any dispute not settled amicably—and for which the DAB decision has not become final and binding—is finally settled by international arbitration (defaulting to ICC Rules unless amended) [@fidic1999yellow].
+
+*(Under **FIDIC 2017**, Claims under Clause 20 are separated from Disputes under **Clause 21**, which replaces the DAB with a standing **Dispute Avoidance/Adjudication Board [DAAB]** and updates the referral mechanics [@fidic2017yellow].)*
+
+In practice, RICS conflict-avoidance guidance encourages structured commercial negotiation and early neutral intervention (such as the RICS Conflict Avoidance Process) while keeping a formal DAB/arbitration file ready—escalating only when the counterpart refuses contractual entitlement in principle, cash-flow exposure threatens solvency, or limitation/notice deadlines are approaching [@rics2012conflict].
+
+### Formal contractual notice letter architecture and verbal instructions
+
+When an Engineer's site representative issues a verbal instruction or emails a revised Employer's Requirements drawing claiming *"no time or cost impact,"* the commercial manager issues a concise, formal contractual letter protecting the Contractor's position across six elements [@fidic1999yellow; @rics2025valuingchange; @rics2024commercialmgmt]:
+
+1. **Formal references and chronology:** Contract reference, drawing revision numbers/dates, and exact date/sender of the verbal instruction and email transmittal.
+2. **Written confirmation of verbal instruction (Sub-Clause 3.3):** Confirming the verbal site instruction in writing within **2 working days** so it takes contractual effect unless rejected in writing within a further 2 working days [@fidic1999yellow].
+3. **Rejection of "no time/cost impact" and Variation notice (Clause 13):** Explaining why the revised drawing departs from the Base Date Employer's Requirements and constitutes a Variation under Sub-Clause 13.1/13.3, requesting a formal written Variation instruction before executing abortive rework [@fidic1999yellow; @rics2025valuingchange].
+4. **Formal Notice of Claim (Sub-Clause 20.1 & 8.4):** Giving express notice of entitlement to EOT (identifying impacted critical-path activities) and additional Cost, including abortive installed pipework/cabling and non-cancellable long-lead OEM orders (such as specialist valves or switchgear) [@fidic1999yellow].
+5. **Action requested from the Engineer:** Requesting written confirmation to proceed with the Variation, disposition instructions for non-cancellable ordered plant, and confirmation of valuation basis under Sub-Clause 13.3/3.5 [@fidic1999yellow; @rics2025valuingchange].
+6. **Reservation of rights:** Expressly reserving all contractual and legal rights to submit full particulars, Time Impact Analysis, and substantiated quantum within the contractual period [@fidic1999yellow; @rics2024commercialmgmt].
+
+### Contemporaneous record-keeping under Sub-Clause 20.1 (2017: Sub-Clause 20.2.3)
+
+Under FIDIC 1999 Sub-Clause 20.1 (and **FIDIC 2017 Sub-Clause 20.2.3**), the Contractor must keep such **contemporary records** as may be necessary to substantiate any claim, allowing the Engineer to inspect them [@fidic1999yellow; @fidic2017yellow]. To withstand final-account or arbitration scrutiny years after completion, commercial and planning teams maintain six core record streams from Day 1 of an event [@fidic1999yellow; @scl2017protocol; @rics2024commercialmgmt]:
+
+1. **Segregated cost and labour allocation sheets:** Dedicated Variation/claim cost codes capturing direct trade man-hours, supervision, plant, and rework separate from base-scope installation [@rics2024commercialmgmt].
+2. **Dated progress markups and photographic/BIM evidence:** Timestamped photographs, marked-up redline drawings, and BIM/progress snapshots establishing exact installed quantities prior to abortive rework [@scl2017protocol].
+3. **OEM purchase orders and commercial vendor notices:** Executed purchase orders, factory slot confirmations, and written vendor statements proving non-cancellability, restocking fees, or re-engineering lead times [@rics2024commercialmgmt].
+4. **Native programme updates and impact logs:** Contemporaneous Primavera P6 native updates (`.xer`), delay event registers, and logic-linked Time Impact Analysis files [@scl2017protocol].
+5. **Daily site diaries and biometric attendance records:** Signed daily allocation sheets, turnstile man-hour logs, and shift records proving actual site resources deployed [@scl2017protocol].
+6. **Controlled correspondence and RFI registers:** Complete transmittal logs, verbal-instruction confirmations (Sub-Clause 3.3), meeting minutes, and Engineer responses [@fidic1999yellow; @rics2024commercialmgmt].

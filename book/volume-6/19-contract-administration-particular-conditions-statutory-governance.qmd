@@ -1,0 +1,22 @@
+---
+description: "Chapter 19: FIDIC Yellow, Silver, and Red Book contract administration, Particular Conditions risk review and tender qualifications, performance securities and bonds, back-to-back subcontract flow-down, and regional statutory governance."
+categories: ["Volume VI", "Contract Administration", "Particular Conditions", "FIDIC", "Statutory Governance"]
+---
+
+# Contract Administration, Particular Conditions, and Statutory Governance {#sec-contract-administration-governance}
+
+## Comparative contract architecture: Design-build, turnkey EPC, and remeasured regimes
+
+Mission-critical data center MEP delivery operates primarily under lump-sum turnkey or design-build contract architectures derived from [FIDIC]{.gls} standard forms, which allocate single-point design and verification risk differently from traditional remeasured contracts (@sec-epc-delivery-fundamentals) [@fidic2017silver; @rics2021nrm2].
+
+## Particular Conditions risk review and tender qualifications
+
+Employer-issued Particular Conditions routinely amend baseline risk allocations governing claim time bars, payment certification cycles, delay damages caps, design responsibility, and concurrent delay [@fidic2017silver]. Structured pre-award clause review establishes severity ratings and commercial tender qualifications prior to contract execution.
+
+## Performance securities, bonds, and back-to-back subcontract flow-down
+
+Turnkey contractors manage credit and default exposure through advance payment bonds, performance securities, and retention securities (@sec-handover-final-accounts), paired with back-to-back flow-down of payment terms, liquidated damages, defect liability periods, and dispute procedures to specialist Tier-2 and Tier-3 MEP subcontractors (@sec-vendor-package-procurement) [@fidic2017silver].
+
+## Regional statutory, tax, and regulatory governance
+
+Cross-border data center delivery requires reconciling standard international contract forms with mandatory local civil-code provisions, tax regimes, local-content mandates, and statutory utility authority frameworks (@sec-epc-delivery-fundamentals) [@fidic2017silver].

@@ -1,0 +1,52 @@
+---
+status: sourced
+target: book/volume-6/19-variation-governance-change-control-claims.qmd
+under: "## Quantifying delay liquidated damages (LDs), performance liquidated damages (PUE non-attainment), and commercial cap structures"
+sources: [fidic2017silver]
+owner: antigravity
+---
+
+Evaluating @eq-dual-liquidated-damages across combined RFS schedule delays and measured design PUE shortfalls demonstrates how rapidly capitalized energy penalties approach aggregate contract liability caps, as modeled in @tbl-dual-ld-calculator [@fidic2017silver].
+
+```{python}
+#| label: tbl-dual-ld-calculator
+#| tbl-cap: "Executable Python Calculator: Combined Delay and Capitalized PUE Performance Liquidated Damages vs. Aggregate Liability Cap"
+
+def dual_ld_calculator(
+    contract_musd=200.0,
+    it_mw=20.0,
+    delay_days=30,
+    rate_usd_mw_d=2500.0,
+    excess_pue=0.03,
+    tariff_kwh=0.10,
+    disc_r=0.08,
+    years_n=5,
+    cap_pct=0.10,
+):
+    cap_usd = contract_musd * 1e6 * cap_pct
+    delay_ld = delay_days * rate_usd_mw_d * it_mw
+    pvaf = (1.0 - (1.0 + disc_r) ** (-years_n)) / disc_r
+    ann_excess = excess_pue * (it_mw * 1000.0) * 8760.0 * tariff_kwh
+    perf_ld = ann_excess * pvaf
+    applied_ld = min(cap_usd, delay_ld + perf_ld)
+    return delay_ld, perf_ld, applied_ld, applied_ld >= cap_usd
+
+hdr = (
+    f"{'Days':<4} | {'+PUE':<5} | {'Delay LD':<10} | "
+    f"{'Perf LD':<10} | {'Total LD':<11} | {'Capped'}"
+)
+print(hdr)
+print("-" * len(hdr))
+for d, dpue in [(0, 0.02), (30, 0.02), (60, 0.04), (120, 0.08)]:
+    d_ld, p_ld, tot, is_cap = dual_ld_calculator(
+        delay_days=d, excess_pue=dpue
+    )
+    d_s = f"${d_ld/1e6:.2f}M"
+    p_s = f"${p_ld/1e6:.2f}M"
+    t_s = f"${tot/1e6:.2f}M"
+    print(
+        f"{d:<4} | {dpue:<5.2f} | {d_s:<10} | "
+        f"{p_s:<10} | {t_s:<11} | "
+        f"{'Yes' if is_cap else 'No'}"
+    )
+```

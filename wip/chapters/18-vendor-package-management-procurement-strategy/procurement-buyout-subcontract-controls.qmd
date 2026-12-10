@@ -1,0 +1,41 @@
+---
+status: sourced
+target: book/volume-6/18-vendor-package-management-procurement-strategy.qmd
+under: "## Subcontract tendering, scope gap analyses, and bid-leveling for specialized mechanical and electrical trade packages"
+sources:
+  - rics2024commercialmgmt
+  - rics2015costreporting
+  - rics2021subcontracting
+  - rics2024securitydocs
+  - rics2024vmve
+  - rics2014tendering
+  - rics2025termination
+  - bracewell2026epcmvsdb
+  - hancock2026fenwickdc
+  - ramnauth2026ricsofci
+  - mace2026dccompetitive
+  - harland2026rimkus
+  - hka2026aidisputes
+owner: antigravity
+---
+
+### Estimating-to-procurement handover and buyout governance
+
+Commercial leakage on fast-track data center packages most commonly occurs at the seam between **Estimating/Tendering** and **Procurement/Commercial buyout** [@rics2024commercialmgmt]. A structured handover transfers not only the priced tender summary, but also the tender assumptions register, provisional allowances, vendor clarifications, Incoterms basis, and excluded scope boundaries into a live **Procurement Schedule and Buyout Tracker** [@rics2024commercialmgmt; @rics2014tendering].
+
+During buyout, each awarded OEM purchase order and Tier-2/Tier-3 trade subcontract is reconciled against its exact tender budget allowance to isolate **buyout gains and losses** [@rics2024commercialmgmt; @rics2015costreporting]. Disciplined commercial reporting avoids prematurely releasing early buyout savings into reported project profit: savings are held in a ring-fenced **central buyout contingency** until all critical-path MEP packages are let and design-development risks have materialized, preventing early-package gains from masking late-package overruns on controls, commissioning, or containment [@rics2024commercialmgmt; @rics2015costreporting].
+
+### Long-lead MEP risk, abnormally low bids, OFCI interfaces, and offsite prefabrication
+
+* **Long-lead MEP price escalation, FX, and factory delays:** For switchgear, chillers, generators, and UPS plant, commercial protection relies on early price lock-ins, tariff/commodity price-adjustment clauses where markets are volatile, multi-currency hedging or contract currency matching, and factory-milestone liquidated damages linked to FAT dates [@bracewell2026epcmvsdb; @harland2026rimkus].
+* **Evaluating abnormally low or front-loaded subcontractor bids:** When a trade tender arrives substantially below market median, the MEP-QS conducts a line-by-line scope-gap audit, checks preliminaries and commissioning allowances, normalizes missing BWIC/testing items, and flags **front-loaded pricing** (excessive rates on early first-fix containment or mobilization paired with under-priced testing/commissioning) that creates severe over-payment and default exposure [@rics2014tendering; @rics2024commercialmgmt].
+* **OFCI late or out-of-spec vendor interfaces:** Where Owner-Furnished equipment arrives late, incomplete, or non-compliant with site voltages/connections (@sec-ofci-vs-cfci), the contractor must issue immediate contractual notices under Clause 20, log receiving inspection defects at handover, ring-fence abortive rigging/storage costs, and verify that warranty commencement does not expire during Employer-caused storage delays [@ramnauth2026ricsofci; @hancock2026fenwickdc].
+* **Offsite prefabrication and Value Engineering (VE):** Productised offsite manufacturing—fabricating multi-service MEP racks, power skids, and modular plant rooms off-site—compresses site labour but demands strict **design freeze** before fabrication release [@mace2026dccompetitive; @harland2026rimkus]. Similarly, **Value Engineering** proposals must verify full technical equivalence against Tier redundancy, PUE, and acoustic limits before approval, as unverified cooling-equipment substitutions are a documented trigger for post-commissioning underperformance disputes [@rics2024vmve; @hka2026aidisputes].
+
+### Commercial intervention for distressed critical-path subcontractors
+
+Termination of a critical-path MEP subcontractor mid-project destroys programme momentum and rarely recovers full reprocurement cost [@rics2025termination]. Before exercising termination rights, the commercial manager applies a staged intervention ladder [@rics2025termination; @rics2021subcontracting]:
+
+1. **Early liquidity triage:** Freeze unsubstantiated on-account payments, audit certified WIP against accrued liabilities, and verify whether key OEM suppliers have been paid.
+2. **Direct payments and contra-charges:** Where permitted by the subcontract, issue **direct payments** to critical material suppliers or sub-subcontractors (deducted from monies due to the distressed subcontractor) and apply documented **contra-charges** for supplementary labour or supervision [@rics2021subcontracting; @rics2025termination].
+3. **Partial de-scoping and step-in rights:** Invoke contractual step-in or collateral-warranty rights to take direct control of critical-path zones or long-lead orders while ring-fencing site materials and plant records prior to any formal insolvency termination and notional final account [@rics2025termination; @rics2024securitydocs].

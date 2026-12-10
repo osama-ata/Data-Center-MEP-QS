@@ -1,5 +1,5 @@
 ---
-description: "Chapter 19: Bid addenda and post-award Engineering Change Notices (ECNs), labor productivity and overtime claim auditing, FIDIC Silver Book Sub-Clause 8.4/8.5 Time Impact Analysis (TIA), delay/PUE performance liquidated damages, and provisional sums."
+description: "Chapter 21: Bid addenda and post-award Engineering Change Notices (ECNs), labor productivity and overtime claim auditing, FIDIC Silver Book Sub-Clause 8.4/8.5 Time Impact Analysis (TIA), delay/PUE performance liquidated damages, and provisional sums."
 categories: ["Volume VI", "Variation Management", "Time Impact Analysis", "Liquidated Damages", "FIDIC"]
 ---
 

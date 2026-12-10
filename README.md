@@ -63,12 +63,14 @@ Data-Center-MEP-QS/
     ├── volume-6/
     │   ├── index.qmd
     │   ├── 18-vendor-package-management-procurement-strategy.qmd
-    │   └── 19-variation-governance-change-control-claims.qmd
+    │   ├── 19-contract-administration-particular-conditions-statutory-governance.qmd
+    │   ├── 20-post-contract-commercial-control-cvr-valuations-cashflow.qmd
+    │   └── 21-variation-governance-change-control-claims.qmd
     └── volume-7/
         ├── index.qmd
-        ├── 20-the-five-level-commissioning-commercial-framework.qmd
-        ├── 21-temporary-commissioning-infrastructure-power-utilities.qmd
-        └── 22-handover-final-accounts-operational-transition.qmd
+        ├── 22-the-five-level-commissioning-commercial-framework.qmd
+        ├── 23-temporary-commissioning-infrastructure-power-utilities.qmd
+        └── 24-handover-final-accounts-operational-transition.qmd
 ```
 
 ## AI-Agent-Friendly HTML & LLM Architecture

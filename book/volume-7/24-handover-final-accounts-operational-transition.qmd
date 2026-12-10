@@ -1,5 +1,5 @@
 ---
-description: "Chapter 22: As-built 5D BIM and COBie digital handover, O&M manuals and Emergency Operating Procedures (EOP), capital spares and 2-year OEM service agreements, Final Account reconciliation, and Defect Notification Period (DNP) bond release."
+description: "Chapter 24: As-built 5D BIM and COBie digital handover, O&M manuals and Emergency Operating Procedures (EOP), capital spares and 2-year OEM service agreements, Final Account reconciliation, and Defect Notification Period (DNP) bond release."
 categories: ["Volume VII", "COBie Handover", "Final Account", "Capital Spares", "Defect Notification Period"]
 ---
 

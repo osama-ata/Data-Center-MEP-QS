@@ -1,5 +1,5 @@
 ---
-description: "Chapter 21: Resistive, reactive, and liquid-cooled load bank rentals, temporary MV/LV Camlock distribution, 20 MW 8-hour IST utility electricity and diesel generator burn-in cost quantification, and aborted test retesting liability matrices."
+description: "Chapter 23: Resistive, reactive, and liquid-cooled load bank rentals, temporary MV/LV Camlock distribution, 20 MW 8-hour IST utility electricity and diesel generator burn-in cost quantification, and aborted test retesting liability matrices."
 categories: ["Volume VII", "Load Banks", "IST Utility Cost", "Generator Fuel", "Retesting Risk", "Calculator"]
 ---
 

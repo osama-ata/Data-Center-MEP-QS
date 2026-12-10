@@ -1,0 +1,41 @@
+---
+status: sourced
+target: book/intro-commercial-architecture.qmd
+under: "## Hybrid Procurement Strategies: OFCI vs. CFCI"
+sources:
+  - rics2024commercialmgmt
+  - rics2018globalcost
+  - rics2015costreporting
+  - rics2024finalaccount
+  - rics2025riskmgmt
+  - rics2021conduct
+  - tt2026saudiai
+  - hka2026aidisputes
+  - marsh2026dcrisk
+owner: antigravity
+---
+
+## Commercial Governance, Ethics, and Portfolio Oversight
+
+Delivering concurrent Design & Build data center MEP packages across the GCC requires institutional commercial governance that extends beyond individual project takeoffs [@rics2024commercialmgmt; @rics2018globalcost].
+
+### Structured 30-60-90 day live-project commercial takeover and health audit
+
+When assuming commercial leadership of live data center projects or an established quantity surveying team, a structured **30-60-90 day** governance sequence establishes financial visibility without disrupting site delivery [@rics2024commercialmgmt; @rics2015costreporting]:
+
+* **Days 1–30 (Baseline & exposure audit):** Review executed head contracts and Particular Conditions, verify active Clause 20 notice registers and time-bar deadlines, reconcile latest Cost-Value Reconciliations (CVRs) against ledger accruals and certified valuations, and identify any unrecorded cost exposure or aged, unsettled subcontractor final accounts [@rics2024commercialmgmt; @rics2015costreporting; @rics2024finalaccount].
+* **Days 31–60 (Controls & escalation):** Escalate verified legacy cost exposures transparently to senior management with a ring-fenced recovery and mitigation plan, standardize monthly CVR/CTC templates across projects, and align procurement buyout trackers with live programme milestones [@rics2024commercialmgmt; @rics2015costreporting].
+* **Days 61–90 (Portfolio discipline & team alignment):** Embed rolling variation and final-account closure targets, calibrate commercial resourcing (assigning dedicated Senior QS leads to live-commissioning or high-risk packages while sharing oversight across early-mobilization schemes), and institute regular cross-project risk reviews [@rics2024commercialmgmt; @rics2024finalaccount; @rics2025riskmgmt].
+
+### Gatekeeping versus collaborative delivery and commercial ethics
+
+Effective commercial leadership balances rigorous spend control (preventing unapproved commitments, unsubstantiated on-account payments, or premature profit recognition) with collaborative problem-solving alongside project directors operating under severe schedule pressure [@rics2024commercialmgmt]. Under the **RICS Rules of Conduct**, chartered surveyors and commercial managers are bound by five core obligations—honesty and integrity, acting within competence, providing good-quality service, respect and inclusion, and acting in the public interest [@rics2021conduct]. When facing internal or external pressure to bend commercial procedures, inflate uncertified WIP, or certify questionable valuations, RICS ethical governance requires documented objective verification, transparent escalation, and strict adherence to anti-bribery and conflict-of-interest controls [@rics2021conduct; @rics2024commercialmgmt].
+
+### Regional GCC data center EPC margin risk outlook
+
+Across high-growth regional markets such as the UAE and Saudi Arabia, EPC and Design & Build MEP margins face four converging structural pressures that commercial directors must actively monitor on a rolling portfolio basis [@rics2025riskmgmt; @tt2026saudiai; @hka2026aidisputes; @marsh2026dcrisk]:
+
+1. **Power infrastructure and grid-interconnection bottlenecks** delaying Permanent Power On and forcing costly temporary commissioning workarounds [@tt2026saudiai; @hka2026aidisputes].
+2. **Skilled MEP and commissioning labour scarcity** driving wage inflation, supervision dilution, and white-space productivity loss across parallel gigawatt-scale campuses [@tt2026saudiai; @hka2026aidisputes].
+3. **High-density AI cooling and commissioning complexity** increasing late-stage rework and multi-party performance-guarantee disputes [@tt2026saudiai; @hka2026aidisputes].
+4. **Tightening hyperscale and neocloud contract stacks** pairing higher daily Delay Damages and termination triggers with expanded contractor indemnities [@marsh2026dcrisk].

@@ -1,0 +1,41 @@
+---
+status: sourced
+target: book/volume-3/09-standby-generation-emergency-power.qmd
+under: "## Fuel oil storage and supply systems: Bulk fuel underground tanks, belly tanks, automated day tank transfer pump skids, and fuel filtration/polishing skids"
+sources: [uptime2018tier, iso8528_1, sbc801_fire, rics2021nrm2]
+owner: antigravity
+---
+
+When converting net fuel burn autonomy into nominal bulk tank procurement schedules under RICS NRM2 and fire-code ullage rules (typically allowing $10\%$ unusable volume for $5\%$ expansion ullage and $5\%$ suction dead-bottom clearance), tank capacities scale as modeled in @tbl-generator-fuel-autonomy-calculator [@uptime2018tier; @iso8528_1; @sbc801_fire; @rics2021nrm2].
+
+```{python}
+#| label: tbl-generator-fuel-autonomy-calculator
+#| tbl-cap: "Executable Python Calculator: Standby Generator Bulk Diesel Storage Sizing Including 10% Ullage and Dead-Bottom Allowance"
+
+import math
+
+def fuel_storage_calculator(
+    load_mw=20.0,
+    autonomy_h=48.0,
+    sfc_l_kwh=0.26,
+    usable_ratio=0.90,
+    unit_tank_l=100000,
+):
+    net_fuel_l = load_mw * 1000.0 * autonomy_h * sfc_l_kwh
+    gross_vol_l = net_fuel_l / usable_ratio
+    tank_count = math.ceil(gross_vol_l / unit_tank_l)
+    return net_fuel_l, gross_vol_l, tank_count
+
+hdr = (
+    f"{'MW':<4} | {'Hrs':<4} | {'Net Fuel (L)':<12} | "
+    f"{'Gross Vol (L)':<13} | {'100kL Tanks'}"
+)
+print(hdr)
+print("-" * len(hdr))
+for mw, hrs in [(10, 24), (20, 48), (20, 72), (40, 48), (60, 48)]:
+    net_l, gross_l, n_tanks = fuel_storage_calculator(mw, hrs)
+    print(
+        f"{mw:<4} | {hrs:<4} | {net_l:<12,.0f} | "
+        f"{gross_l:<13,.0f} | {n_tanks} No."
+    )
+```

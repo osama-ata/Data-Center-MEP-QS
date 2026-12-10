@@ -21,7 +21,7 @@ The research and outline baseline lives in [Data Center MEP-QS Outline.md](Data%
 - **Primary sources over secondary sources.** Entries in `book/references.bib` marked with `[REVIEW-SOURCE]` in their `note` field are legacy job postings, Scribd uploads, or vendor blogs from the initial outline. Whenever expanding a chapter, replace those citations with authoritative primary standards from Part A of `book/references.bib` (e.g., `@fidic2017silver`, `@rics2021nrm2`, `@uptime2018tier`, `@bicsi2024002`, `@ashrae2021tc99`, `@ashrae2023liquid`, `@iso8528_1`, `@nfpa855`, `@nfpa75`, `@csi2020masterformat`) or regional handbooks (`@ref37_aecom_meh2024`, `@ref02_linesight`). Never copy copyrighted verbatim text from standards or Scribd uploads.
 - **Keep code blocks, BibTeX entries, and printed console outputs within 72 characters per line for A4 PDF fidelity.** Even though `fvextra` (`\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines=true,...}` and `\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,...}`) is enabled in `book/_quarto.yml` as a safety net, every Python source block, BibTeX snippet, and `print()` table output must be formatted to $\le 72$ characters wide so code boxes and ASCII tables never overflow or wrap awkwardly across A4 PDF margins ($25\text{ mm}$).
   - *Scope:* the rule covers anything **printed in the book**: fenced code in `.qmd` files, BibTeX snippets quoted in prose, and the console output of executed cells. Quarto cell-option lines (`#| label:`, `#| tbl-cap:`) are stripped from the rendered output and are exempt. `book/references.bib` is never printed verbatim, so its source lines are not bound by the rule; keep new entries tidy, but do not reflow the existing file.
-- **Preserve the canonical repository layout.** Do not add ad-hoc folders or duplicate files at the root or inside `book/`. Keep the exact 7-volume, 22-chapter file tree documented in Section 4.
+- **Preserve the canonical repository layout.** Do not add ad-hoc folders or duplicate files at the root or inside `book/`. Keep the exact 7-volume, 24-chapter file tree documented in Section 4.
   - Any new file (front/back matter, Lua filter, data file, script) needs the user's explicit approval **before** it is created, and the same change must update Section 4 of this file and the tree in [README.md](README.md).
 - **Draft in `wip/`, not in `book/`.** New prose, tables, figures, and BibTeX entries start as drafts in `wip/` with `status`/`target` front matter. They move into `book/` one item per commit, and only once the maintainer marks them `ready` (see [wip/README.md](wip/README.md)). Findings flagged UNVERIFIED, VENDOR, or snippet in `wip/research/` must be checked against the source before promotion.
 - **Never overwrite work you did not make.** Several agents (Claude Code, Antigravity, Codex, …) may work in this checkout at once. Run `git status` before editing. If a file already has uncommitted changes you did not make, do not edit, revert, reformat, or stage it; tell the user and wait.
@@ -33,7 +33,7 @@ The research and outline baseline lives in [Data Center MEP-QS Outline.md](Data%
 
 ### Decision 1: Authoring & Multi-Format Publishing Engine — Quarto Book (`book/_quarto.yml`)
 - **Choice:** Quarto (`.qmd`) book project (`project: type: book`, output directory `_book`).
-- **Why:** The book combines multi-volume hierarchy (7 Volumes as Parts, 22 numbered Chapters), LaTeX thermodynamic and electrical equations (`$$...$$`), wide multi-column BOQ and demarcation pipe tables, cross-references (`{#eq-*}`, `{#tbl-*}`, `{#sec-*}`), BibTeX citations, and executable Python calculation blocks. Quarto builds a searchable HTML website, a print-ready A4 LaTeX PDF (`documentclass: scrreprt`, `papersize: a4`, `25mm` normal margins, `scrlayer-scrpage` running headers/footers with chapter title, page number, CC BY-SA 4.0 / MIT license, and DOI `10.5281/zenodo.24439435`, plus `fvextra` line wrapping on both `Highlighting` code blocks and `verbatim` output blocks), and an EPUB from a single source tree.
+- **Why:** The book combines multi-volume hierarchy (7 Volumes as Parts, 24 numbered Chapters), LaTeX thermodynamic and electrical equations (`$$...$$`), wide multi-column BOQ and demarcation pipe tables, cross-references (`{#eq-*}`, `{#tbl-*}`, `{#sec-*}`), BibTeX citations, and executable Python calculation blocks. Quarto builds a searchable HTML website, a print-ready A4 LaTeX PDF (`documentclass: scrreprt`, `papersize: a4`, `25mm` normal margins, `scrlayer-scrpage` running headers/footers with chapter title, page number, CC BY-SA 4.0 / MIT license, and DOI `10.5281/zenodo.24439435`, plus `fvextra` line wrapping on both `Highlighting` code blocks and `verbatim` output blocks), and an EPUB from a single source tree.
 - **Math rendering:** Uses KaTeX (`html-math-method: katex`) for fast, deterministic client-side and agent-parseable math rendering.
 
 ### Decision 2: Dual Licensing & Citability (`LICENSE`, `LICENSE-CODE`, `CITATION.cff`)
@@ -52,7 +52,7 @@ The research and outline baseline lives in [Data Center MEP-QS Outline.md](Data%
 - **Choice:** Three core MEP-QS parametric models are implemented both as executable Python code cells inside the `.qmd` chapters (rendered at build time) and as client-side JavaScript functions in `window.DataCenterMEPQS`:
   1. **Direct-to-Chip (DTC) Liquid Cooling Flow & Header Sizing (Chapter 7):** Computes mass flow ($\dot{m} = Q / (C_p \Delta T)$) and volumetric flow ($\dot{V} = Q / (\rho C_p \Delta T)$) in $\text{L/s}$, $\text{L/min}$, and $\text{L/min per kW}$ (verifying the $1.5\text{ L/min/kW}$ rule at $\Delta T = 10\text{ K}$ with PG25 coolant: $\rho = 1020\text{ kg/m}^3, C_p = 3.93\text{ kJ/(kg}\cdot\text{K)}$), and selects Schedule 10S SS316L header nominal diameter ($\text{DN}$) maintaining fluid velocity $\le 2.4\text{ m/s}$.
   2. **Mission-Critical Cable Tray 40%–50% Fill Ratio Sizing (Chapter 11):** Computes total cable cross-sectional area ($N \cdot \pi (d/2)^2$), enforces the 40%–50% maximum fill mandate for thermal dissipation and future expansion, and selects the minimum standard tray width ($100\text{ mm}$ to $900\text{ mm}$).
-  3. **Level 5 Integrated System Testing (IST) Utility Energy & Diesel Burn-In Cost (Chapter 21):** Quantifies full-load thermal test electrical energy ($E_{\text{IST}} = P_{\text{critical}} \times t_{\text{test}}$, e.g., $20\text{ MW} \times 8\text{ h} = 160\text{ MWh} = \$16,000$ at $\$0.10/\text{kWh}$) alongside standby generator blackout simulation diesel consumption ($\text{Liters}$ and $\text{USD}$).
+  3. **Level 5 Integrated System Testing (IST) Utility Energy & Diesel Burn-In Cost (Chapter 23):** Quantifies full-load thermal test electrical energy ($E_{\text{IST}} = P_{\text{critical}} \times t_{\text{test}}$, e.g., $20\text{ MW} \times 8\text{ h} = 160\text{ MWh} = \$16,000$ at $\$0.10/\text{kWh}$) alongside standby generator blackout simulation diesel consumption ($\text{Liters}$ and $\text{USD}$).
 
 ### Decision 5: Five-Layer AI-Agent-Friendly HTML Architecture
 To ensure the rendered HTML site is natively consumable by LLM crawlers, coding assistants, RAG pipelines, and in-browser autonomous agents without brittle screen-scraping, [book/_quarto.yml](book/_quarto.yml) implements five machine-readable layers:
@@ -137,12 +137,14 @@ Data-Center-MEP-QS/
     ├── volume-6/
     │   ├── index.qmd
     │   ├── 18-vendor-package-management-procurement-strategy.qmd
-    │   └── 19-variation-governance-change-control-claims.qmd
+    │   ├── 19-contract-administration-particular-conditions-statutory-governance.qmd
+    │   ├── 20-post-contract-commercial-control-cvr-valuations-cashflow.qmd
+    │   └── 21-variation-governance-change-control-claims.qmd
     └── volume-7/
         ├── index.qmd
-        ├── 20-the-five-level-commissioning-commercial-framework.qmd
-        ├── 21-temporary-commissioning-infrastructure-power-utilities.qmd
-        └── 22-handover-final-accounts-operational-transition.qmd
+        ├── 22-the-five-level-commissioning-commercial-framework.qmd
+        ├── 23-temporary-commissioning-infrastructure-power-utilities.qmd
+        └── 24-handover-final-accounts-operational-transition.qmd
 ```
 
 ---
@@ -269,6 +271,6 @@ These rules come from reviewing real agent sessions in this repository. Each one
 | **Filter stages** | `filters:` entries accept `at:` with one of `pre-ast`, `post-ast`, `pre-quarto`, `post-quarto`, `pre-render`, `post-render`, `pre-finalize`, `post-finalize`. Content that contains `@sec-*` / `[@key]` must be generated **at or before `pre-quarto`** so crossref and citeproc still process it. |
 | **Lua traversal order** | One filter table is applied *typewise*: all inline handlers (`Span`, `Link`, …) run over the whole document before block handlers (`Header`, `Div`, …). A `Header` guard in the same table as a `Span` rewriter never sees the original Span. To guarantee order, return a list of filter tables (`return { {Header = a}, {Span = b, Div = c} }`) or set `traverse = "topdown"`. Blocks returned by a `Div` handler are not revisited by that pass's `Span` handler, so generate final links directly. |
 | **TOC depth** | `toc-depth: 3` is set for HTML, PDF, and EPUB. Every `##`/`###` heading you add appears in all three TOCs. Use `{.unnumbered .unlisted}` for reference entries (glossary terms, letter dividers) that should stay out. |
-| **Chapter anchors** | Every chapter H1 carries a `{#sec-*}` id (22 in total). List them with `grep -rhoE '\{#sec-[a-z0-9-]+' book --include='*.qmd'` rather than guessing ids. |
+| **Chapter anchors** | Every chapter H1 carries a `{#sec-*}` id (24 in total). List them with `grep -rhoE '\{#sec-[a-z0-9-]+' book --include='*.qmd'` rather than guessing ids. |
 | **Config defaults** | Check Quarto's defaults before adding keys to `_quarto.yml`. Several options agents propose adding (such as citation and footnote hover previews in HTML) are already on by default, and redundant keys make the config harder to read. |
 | **Build prerequisites** | Python cells execute at render time. Local builds need `jupyter`, `nbformat`, and `ipykernel` in the active Python (CI pins Python 3.12), and TinyTeX for the PDF. If a render fails for environment reasons, say so; do not report the change as verified. |

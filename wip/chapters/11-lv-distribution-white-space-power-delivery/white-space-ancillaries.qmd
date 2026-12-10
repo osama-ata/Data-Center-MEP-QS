@@ -1,0 +1,19 @@
+---
+status: sourced
+target: book/volume-3/11-lv-distribution-white-space-power-delivery.qmd
+under: "## Remote Power Panels (RPPs) and floor distribution: Branch circuit monitoring, transient voltage surge suppressors (TVSS), panelboard schedules"
+sources:
+  - bicsi2024002
+  - nfpa75
+  - rics2021nrm2
+owner: antigravity
+---
+
+### White-space ancillary power, local isolators, and life-safety electrical items
+
+Beyond the primary UPS-backed IT power path (PDU/RPP/track busway), data hall electrical and mechanical layout drawings include four ancillary categories that must be cleanly demarcated and quantified in the BOQ to avoid inter-trade scope gaps [@bicsi2024002; @rics2021nrm2]:
+
+* **Sub-Main Distribution Boards (SMDBs) and Mechanical Distribution Boards (DB-M):** SMDBs distribute low-voltage power from main switchboards to downstream data-hall busway feeders and sub-boards, while dedicated mechanical distribution boards (DB-M) supply CRAH units, condensate pumps, and cooling-control panels so mechanical loads remain segregated from critical IT circuits [@bicsi2024002; @rics2021nrm2].
+* **Rotary local isolators:** Lockable local disconnect switches mounted adjacent to each CRAH unit, fan wall, or mechanical skid allow safe point-of-use electrical isolation during concurrent maintenance without shutting down upstream mechanical distribution panels [@bicsi2024002; @rics2021nrm2].
+* **Manual Call Points (MCPs) and life-safety interfaces:** Break-glass or addressable manual call points located at data-hall egress doors enable immediate manual initiation of fire alarms and clean-agent pre-discharge sequences, requiring coordinated containment and wiring demarcation between the electrical and fire-detection packages (@sec-fire-detection-vesda) [@nfpa75; @bicsi2024002].
+* **General and emergency LED lighting and exit signage:** High-bay white-space LED luminaires, battery-backed or central-battery emergency LED fittings, and illuminated emergency exit signs maintain safe egress illumination during power-transfer testing or fire-suppression discharge events, measured by luminaire type, circuit wiring, and emergency-duration specification under RICS NRM 2 [@nfpa75; @bicsi2024002; @rics2021nrm2].

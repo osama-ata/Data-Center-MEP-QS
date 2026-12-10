@@ -1,0 +1,70 @@
+---
+status: sourced
+target: book/volume-6/19-contract-administration-particular-conditions-statutory-governance.qmd
+under: "## Comparative contract architecture: Design-build, turnkey EPC, and remeasured regimes"
+sources:
+  - fidic1999yellow
+  - fidic2017yellow
+  - fidic1999red
+  - fidic2017silver
+  - bracewell2026epcmvsdb
+  - harland2026rimkus
+  - marsh2026dcrisk
+  - fenwick2014designduty
+  - clyde2017dbpi
+  - rics2025valuingchange
+  - rics2025interimval
+  - rics2024securitydocs
+  - uaecivilcode1985
+  - uaecivilcode2025
+  - uaevat2017
+  - zatca_vat_contracting
+  - zatca_wht_vat
+  - lcgpa_localcontent
+  - tt2026saudiai
+owner: antigravity
+---
+
+While hyperscale turnkey campuses frequently adopt the **FIDIC Silver Book** (@sec-epc-delivery-fundamentals), MEP-led Design & Build data center packages across the GCC routinely run on modified **FIDIC Yellow Book (Plant and Design-Build, 1999 1st Edition or 2017 2nd Edition)** forms [@fidic1999yellow; @fidic2017yellow; @fidic2017silver]. Owners balancing schedule speed against direct procurement control also deploy **EPCM (Engineering, Procurement, and Construction Management)** structures, whereas civil-heavy core-and-shell packages occasionally retain the remeasured **FIDIC Red Book** [@fidic1999red; @bracewell2026epcmvsdb]. @tbl-fidic-delivery-comparison summarizes the commercial risk demarcation across these four regimes.
+
+| Commercial Dimension | FIDIC Red Book (1999) | FIDIC Yellow Book (1999 / 2017) | FIDIC Silver Book (1999 / 2017) | EPCM Model (Commentary) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Design Responsibility** | Employer designs; Contractor builds [@fidic1999red]. | Contractor designs and builds to Employer's Requirements [@fidic1999yellow; @fidic2017yellow]. | Contractor bears full design and verification risk [@fidic2017silver]. | EPCM consultant designs/manages; Employer contracts trade packages [@bracewell2026epcmvsdb]. |
+| **Contract Price Structure** | Remeasured via Bill of Quantities (BOQ) [@fidic1999red]. | Lump-sum Contract Price with payment schedule [@fidic1999yellow; @fidic2017yellow]. | Fixed lump-sum turnkey price [@fidic2017silver]. | Fee-based management plus reimbursable/lump-sum trade contracts [@bracewell2026epcmvsdb]. |
+| **Errors in Employer's Requirements** | Employer risk (Employer-issued design) [@fidic1999red]. | Relief available under Sub-Clauses 1.9 and 5.1 if an experienced contractor could not reasonably have discovered the error prior to Base Date [@fidic1999yellow; @fidic2017yellow]. | Contractor bears responsibility for verifying Employer's Requirements, with narrow stated exceptions [@fidic2017silver]. | Managed via design revisions and trade package variations [@bracewell2026epcmvsdb]. |
+| **Contract Administration Role** | Independent **Engineer** certifies and determines (Sub-Clause 3.5) [@fidic1999red]. | **Engineer** administers, certifies, and makes fair determinations (1999: Sub-Clause 3.5; 2017: Sub-Clause 3.7) [@fidic1999yellow; @fidic2017yellow]. | **Employer's Representative** administers without an independent Engineer [@fidic2017silver]. | EPCM Manager acts as Employer's agent [@bracewell2026epcmvsdb]. |
+| **Variation Valuation Basis** | Remeasurement using BOQ rates and rate-derivation rules (Sub-Clause 12.3) [@fidic1999red; @rics2025valuingchange]. | Proposal and agreement/determination under Sub-Clauses 13.3 and 3.5 (2017: 3.7), referencing Schedule of Rates if included [@fidic1999yellow; @fidic2017yellow; @rics2025valuingchange]. | Restricted Clause 13 lump-sum valuation [@fidic2017silver]. | Direct trade-package change orders [@bracewell2026epcmvsdb]. |
+
+: Comparative Commercial Risk Allocation Across FIDIC Red, Yellow, Silver, and EPCM Delivery Models {#tbl-fidic-delivery-comparison}
+
+Global EPC and Design & Build templates rarely survive cross-border deployment without careful localisation to regional statutory codes, utility interconnection rules, and third-party vendor interfaces [@harland2026rimkus].
+
+### Fitness for purpose, Employer's Requirements errors, and insurance allocation
+
+Under FIDIC Yellow Book Sub-Clause 4.1, the completed Works must be **fit for the purposes** for which they are intended as defined in the Contract [@fidic1999yellow; @fidic2017yellow]. Unlike the Silver Book, however, the unamended Yellow Book provides relief under **Sub-Clause 1.9** (*Errors in the Employer's Requirements*) and **Sub-Clause 5.1** (*General Design Obligations*) where an error in the Employer's Requirements could not reasonably have been discovered by an experienced contractor scrutinizing those requirements prior to the Base Date—entitling the Contractor to an extension of time and Cost plus reasonable profit [@fidic1999yellow; @fidic2017yellow].
+
+This risk allocation interacts directly with project and professional insurance structures. In UK and common-law insurance market practice, standard Professional Indemnity (PI) policies typically cover claims arising from professional negligence (breach of reasonable skill and care) and often expressly exclude strict fitness-for-purpose warranties [@fenwick2014designduty; @clyde2017dbpi]. Simultaneously, industry risk advisories report that hyperscale and neocloud contract stacks increasingly shift property and casualty risk out of project insurance programs and into contractor indemnities [@marsh2026dcrisk]. Where Particular Conditions also delete Sub-Clause 1.9 or expand fitness-for-purpose obligations beyond defined Employer's Requirements, the design-build MEP contractor absorbs broadened contractual liability that must be audited explicitly against its PI and project insurance policies prior to award [@fidic1999yellow; @fenwick2014designduty; @clyde2017dbpi; @marsh2026dcrisk].
+
+### Lump-sum Variation valuation (Yellow Book) versus remeasured valuation (Red Book)
+
+Because the FIDIC Yellow Book is a lump-sum contract without a binding remeasurable BOQ, Variations are not automatically valued by remeasuring bill quantities [@fidic1999yellow; @rics2025valuingchange]. Under **Sub-Clause 13.3** (*Variation Procedure*), the Contractor submits a technical and cost proposal (including programme adjustments), and absent prior agreement, the Engineer proceeds under **Sub-Clause 3.5** (2017: Sub-Clause 3.7) to agree or make a fair determination—including reasonable profit—using any contract Schedule of Rates or substantiated cost buildup [@fidic1999yellow; @fidic2017yellow; @rics2025valuingchange]. By contrast, under the remeasured **FIDIC Red Book Sub-Clause 12.3** (*Evaluation*), each varied item is valued by remeasuring actual quantities against BOQ unit rates, with a new rate derived only when defined quantity-change thresholds, cost-impact thresholds, or changed execution conditions are met [@fidic1999red; @rics2025valuingchange].
+
+## Regional statutory, tax, and regulatory governance
+
+International standard forms operate beneath mandatory local statutes that cannot be displaced by private agreement [@harland2026rimkus]. In GCC data center delivery—concentrated in the UAE and Saudi Arabia—commercial managers must administer four mandatory statutory layers alongside FIDIC terms.
+
+### UAE Civil Code: Liquidated damages and decennial liability (1985 vs. 2025 transition)
+
+Contracts governed by UAE law span a statutory transition date of **1 June 2026**, when **Federal Decree-Law No. (25) of 2025** repealed and replaced **Federal Law No. (5) of 1985** [@uaecivilcode1985; @uaecivilcode2025]. Under **Article 4(1)** of the 2025 Code, the statute applies from its entry into force and does not govern earlier facts and acts unless expressly provided, while **Article 6(1)** subjects any unexpired limitation period under pre-existing contracts to the new statutory limits [@uaecivilcode2025]:
+
+1. **Liquidated (agreed) damages:** Under **Article 390** of the 1985 Civil Code (governing pre-1 June 2026 contracts), a court may, upon the application of either party, vary pre-agreed liquidated damages upward or downward so that compensation equals the actual loss suffered; any contractual attempt to exclude this judicial power is void [@uaecivilcode1985]. Under **Article 340** of the 2025 Civil Code, parties may agree compensation in advance (**Article 340(1)**), subject to a structured statutory framework: a court may reduce agreed compensation if the debtor proves the estimate was exaggerated or the obligation was partly performed (**Article 340(2)**), or if the creditor's own fault contributed to or increased the harm—awarding nothing where the creditor's fault absorbs the debtor's (**Article 340(3)**); the creditor may claim more than the agreed sum only for fraud or gross fault (**Article 340(4)**); and any contractual agreement contrary to Article 340 is void (**Article 340(5)**) [@uaecivilcode2025].
+2. **Ten-year strict decennial liability:** Under **Articles 880–883** of the 1985 Civil Code, the main contractor and supervising architect/engineer are jointly liable for **ten years** from handover for total or partial collapse or defects threatening structural stability and safety, regardless of fault; any clause limiting or excluding this liability is void [@uaecivilcode1985]. Because a design-build MEP contractor carries both design and construction obligations—including heavy structural steelwork, roof plant decks, seismic bracing, and underground infrastructure—decennial exposure is materially broader than on build-only packages. Under **Articles 821–824** of the 2025 Civil Code, where the engineer designs and the contractor builds under the engineer's supervision, both are jointly liable for **ten years** from the owner's receipt of the work for total or partial collapse or defects threatening stability and safety—even where caused by a land defect or owner-authorised defective construction—unless the parties intended the structure to last under ten years (**Article 821(1)–(3)**); an engineer who only designs answers for design defects, while an engineer who only supervises answers jointly with the contractor for execution defects (**Article 822**); any condition seeking to exempt or limit this guarantee is void (**Article 823**); claims are time-barred **three years** after collapse and discovery of the defect (**Article 824**); and **Article 821(4)** confirms the statutory regime does not apply to the contractor's right of recourse against subcontractors [@uaecivilcode2025].
+
+### Cross-border GCC tax, local content, and payment governance (UAE and KSA)
+
+Scaling Design & Build MEP delivery across the UAE and Saudi Arabia introduces distinct fiscal and regulatory cost drivers that must be priced at tender and administered monthly [@tt2026saudiai]:
+
+* **Value Added Tax (VAT):** As of 2026, the UAE imposes a **5%** standard VAT under **Federal Decree-Law No. (8) of 2017** [@uaevat2017], whereas Saudi Arabia administers a **15%** standard VAT regime under **ZATCA** contracting-sector guidelines [@zatca_vat_contracting]. Cash-flow models must account for tax-point timing on progress certificates, advance payments, and retention invoices [@zatca_vat_contracting].
+* **KSA Withholding Tax (WHT):** As of 2026, payments by KSA-resident contracting entities to non-resident OEMs, specialist engineering designers, or foreign commissioning consultants without a permanent establishment in the Kingdom attract **Withholding Tax** under **Article 68 of the KSA Income Tax Law** and Article 63 of its Implementing Regulations [@zatca_wht_vat]. Commercial teams must clarify gross-up clauses in cross-border vendor subcontracts before award so WHT does not erode project margin.
+* **KSA Local Content and Workforce Localization:** Government-linked and sovereign-backed data center campuses in KSA are subject to **Local Content and Government Procurement Authority (LCGPA)** mechanisms—including Mandatory Lists for nationally manufactured products, Local Content Certificate baseline auditing, and preference weighting—alongside statutory workforce localization (Saudization) obligations that affect direct labour and specialist supervision rates [@lcgpa_localcontent; @tt2026saudiai].
+* **Regional Payment and Security Realities:** Private-sector GCC contracts rely heavily on contractual payment schedules and unconditional bank guarantees rather than statutory adjudication-backed payment cycles, making advance-payment structuring, interim certification governance, and milestone liquidity protection essential [@rics2025interimval; @rics2024securitydocs].

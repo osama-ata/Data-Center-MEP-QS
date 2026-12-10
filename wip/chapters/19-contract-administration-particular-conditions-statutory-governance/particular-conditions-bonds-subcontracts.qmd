@@ -1,0 +1,43 @@
+---
+status: sourced
+target: book/volume-6/19-contract-administration-particular-conditions-statutory-governance.qmd
+under: "## Particular Conditions risk review and tender qualifications"
+sources:
+  - fidic1999yellow
+  - fidic2017silver
+  - rics2021subcontracting
+  - rics2024securitydocs
+  - rics2025interimval
+  - rics2024delaydamages
+  - scl2017protocol
+  - marsh2026dcrisk
+  - fenwick2014designduty
+  - clyde2017dbpi
+  - hancock2026fenwickdc
+  - chambers2025uaeconstruction
+  - chambers2025uaeretention
+  - clyde2011ksapublicworks
+  - bclp_fidicld
+owner: antigravity
+---
+
+Before executing a modified FIDIC Yellow or Silver Book contract, the commercial manager audits Employer-issued Particular Conditions against baseline risk allocation, assigns severity ratings, and drafts targeted tender qualifications [@fidic1999yellow; @fidic2017silver; @marsh2026dcrisk]. @tbl-particular-conditions-review illustrates five high-severity Particular Conditions amendments and corresponding commercial qualifications.
+
+| Amended Clause (FIDIC 1999 Baseline) | Illustrative Amendment (Not Market Data) | Risk Rating & Commercial Exposure | Recommended Amendment / Tender Qualification |
+| :--- | :--- | :--- | :--- |
+| **Sub-Clause 20.1** (*Contractor's Claims*) | Shortens Notice of Claim from 28 to 14 days and full claim from 42 to 21 days, with strict waiver of EOT and Cost. | **High** — Compressed notice windows create acute time-bar forfeiture risk on multi-trade MEP sites [@fidic1999yellow]. | Reinstate 28-day notice from awareness (not mere occurrence) and 42-day detailed claim; remove waiver for late interim substantiation where notice was timely [@fidic1999yellow]. |
+| **Sub-Clauses 14.6, 14.7 & 14.8** (*Payment*) | Extends IPC to 56 days and payment to 90 days, inserts third-party tenant *pay-if-paid* condition, and deletes Sub-Clause 14.8 financing charges. | **High** — Extended certification/payment cycles create severe working-capital drain and third-party credit exposure [@rics2025interimval]. | Cap IPC at 28 days and payment at 28–56 days; delete tenant *pay-if-paid* condition; reinstate Sub-Clause 14.8 financing charges and Sub-Clause 16.1 suspension rights [@fidic1999yellow; @rics2025interimval]. |
+| **Sub-Clause 8.7** (*Delay Damages*; 2017: 8.8) | Imposes high daily LDs with no aggregate cap and preserves Employer's right to claim further unliquidated delay losses. | **High** — Unbounded balance-sheet liability and loss of sole-remedy certainty [@rics2024delaydamages; @marsh2026dcrisk]. | Insert an express maximum amount of Delay Damages in the Contract Data—**10% of the Contract Price** is the common Middle East cap [@bclp_fidicld] (parameterized as $\text{Cap}_{\text{LD}}$ in @eq-dual-liquidated-damages)—and confirm LDs as Employer's sole monetary remedy for delay [@fidic2017silver; @rics2024delaydamages]. |
+| **Sub-Clauses 1.9 & 5.1** (*Design Responsibility*) | Deletes Sub-Clause 1.9 relief, shifts sole responsibility for Employer's Requirements errors to Contractor, and extends fitness-for-purpose to unspecified End User requirements. | **High** — Shifts strict design-error liability and undefined end-user scope onto Contractor; under UK/common-law PI market practice, fitness-for-purpose warranties are typically excluded from negligence-based PI policies [@fidic1999yellow; @fenwick2014designduty; @clyde2017dbpi]. | Reinstate Sub-Clause 1.9 relief for non-discoverable ER errors; restrict fitness-for-purpose strictly to expressly defined requirements in the Contract at Base Date [@fidic1999yellow]. |
+| **New Sub-Clause 8.4A** (*Concurrent Delay*) | Bars both EOT and Cost during any period where Contractor delay runs concurrently with Employer delay. | **High** — Exposes Contractor to Delay Damages during Employer-caused critical delay [@scl2017protocol]. | Align with SCL Protocol 2nd ed. baseline: Contractor receives **EOT (relief from LDs)** without prolongation Cost during true concurrency [@scl2017protocol]. |
+
+: Illustrative High-Risk Particular Conditions Review and Tender Qualification Matrix {#tbl-particular-conditions-review}
+
+## Performance securities, bonds, and back-to-back subcontract flow-down
+
+Main contractors operating on slim margins cannot absorb unaligned risk gaps between the head contract and Tier-2/Tier-3 specialist MEP subcontractors [@rics2021subcontracting; @hancock2026fenwickdc]. Effective back-to-back drafting aligns four core mechanisms—adjusted for realistic notice lead times so the main contractor can comply upstream [@rics2021subcontracting]:
+
+1. **Payment clauses (*pay-when-paid* vs. *pay-if-paid*):** A *pay-when-paid* clause is a timing mechanism deferring subcontractor payment until a reasonable period after upstream receipt, whereas a *pay-if-paid* clause shifts Employer insolvency risk entirely onto the subcontractor as a condition precedent to payment [@rics2021subcontracting]. Commercial managers must verify local statutory enforceability before relying on conditional payment clauses and balance liquidity terms against subcontractor solvency risk [@rics2021subcontracting].
+2. **Liquidated damages and Defects Notification Period:** Subcontract LDs should be proportionate to the subcontract value (or expressly capped as a pass-through of actual head-contract LDs attributable to the subcontractor's critical delay), with **Defects Notification Periods** aligned to the head-contract window—commonly about **one year** after handover in the UAE [@chambers2025uaeretention] (with extended OEM equipment warranties negotiated separately where required; @sec-handover-final-accounts) [@rics2021subcontracting; @rics2024delaydamages; @fidic2017silver].
+3. **Dispute escalation:** Mirror upstream notice periods with shorter downstream cut-offs (e.g., 14-day subcontractor notice to preserve the 28-day head-contract window) and include joinder or related-dispute provisions to avoid inconsistent determinations [@rics2021subcontracting].
+4. **Performance securities (*on-demand* vs. *conditional* bonds):** An **on-demand (unconditional) bond** requires the issuing bank to pay immediately upon a compliant written demand without proving contractual breach, whereas a **conditional (default) bond** requires proof of default and quantified loss before payout [@rics2024securitydocs]. Security norms vary by GCC jurisdiction: in the **UAE**, construction contracts typically require an **on-demand Performance Bond of 10%** of the Contract Price [@chambers2025uaeconstruction], alongside retention typically released half at completion and the balance after the Defects Notification Period [@chambers2025uaeretention], with an Advance Payment Bond or Retention Bond included where agreed (illustrative) [@rics2024securitydocs; @fidic2017silver]. In **Saudi Arabia**, the Public Works Contract form (as of 2011) sets a lower **5% performance bond** and up to **5% advance payment** (@sec-vendor-package-procurement; @sec-handover-final-accounts) [@clyde2011ksapublicworks; @rics2024securitydocs].
