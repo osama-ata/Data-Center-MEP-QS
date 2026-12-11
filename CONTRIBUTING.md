@@ -35,4 +35,4 @@ Before opening a pull request, run the source lint and the post-render cross-ref
 ## Licensing & Architectural Decisions
 
 - All architectural and AI-agent-friendly HTML design decisions (Quarto `llms-txt`, Schema.org `Book` + `TechArticle` JSON-LD, W3C WebMCP `document.modelContext.registerTool`, two-tier BibTeX database, and semantic `data-agent-*` attributes) are documented in [AGENTS.md](AGENTS.md).
-- By contributing, you agree that your prose and table contributions are licensed under **CC BY-SA 4.0** (`LICENSE`), and your code/calculator cells are licensed under the **MIT License** (`LICENSE-CODE`).
+- This book is a draft under the restricted [Preview Licence](LICENSE). Contributions are accepted only from people the author has invited. By contributing, you grant the author a perpetual, irrevocable, worldwide, royalty-free licence to use, modify and publish your contribution as part of the book under any licence the author chooses, and you confirm you have the right to do so. Contributing gives you no right in the book.

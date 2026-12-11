@@ -3,8 +3,8 @@
 **Commercial Architecture, Technical Takeoff Methodologies, and Comprehensive Table of Contents**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24439435.svg)](https://doi.org/10.5281/zenodo.24439435)
-[![License: CC BY-SA 4.0](https://img.shields.io/badge/Text_License-CC_BY--SA_4.0-lightgrey.svg)](LICENSE)
-[![License: MIT](https://img.shields.io/badge/Code_License-MIT-blue.svg)](LICENSE-CODE)
+[![Status: Draft](https://img.shields.io/badge/Status-DRAFT_preview-orange.svg)](#draft-status-and-licence)
+[![License: Restricted](https://img.shields.io/badge/License-Preview_Licence_(restricted)-red.svg)](LICENSE)
 
 A Quarto book project covering commercial governance, equipment demarcation (OFCI vs. CFCI), technical takeoff methodologies, and five-level commissioning cost governance for mission-critical data center EPC delivery.
 
@@ -20,7 +20,6 @@ Data-Center-MEP-QS/
 ├── CONTRIBUTING.md
 ├── Data Center MEP-QS Outline.md
 ├── LICENSE
-├── LICENSE-CODE
 ├── README.md
 ├── wip/              # drafts & research, never rendered
 └── book/
@@ -79,7 +78,7 @@ When rendered with `quarto render book`, the HTML output implements a multi-laye
 
 1. **Native `llms.txt` & Clean `.llms.md` Companions**: Enabled via `llms-txt: true` in `book/_quarto.yml`. Quarto emits a root `/llms.txt` index and a stripped, token-efficient `.llms.md` Markdown companion for every HTML chapter (using each chapter's YAML `description` and `categories`).
 2. **Markdown Content-Type Discovery**: Every HTML page injects `<link rel="alternate" type="text/markdown" href="<page>.llms.md">` and `<link rel="llms-txt" href=".../llms.txt">` in `<head>`.
-3. **Schema.org JSON-LD (`Book` + `TechArticle`)**: Every rendered page embeds structured `application/ld+json` linking the chapter's `TechArticle` entity (with `proficiencyLevel: "Expert"` and `encodingFormat: "text/markdown"`) to the parent `Book` entity and CC BY-SA 4.0 license.
+3. **Schema.org JSON-LD (`Book` + `TechArticle`)**: Every rendered page embeds structured `application/ld+json` linking the chapter's `TechArticle` entity (with `proficiencyLevel: "Expert"` and `encodingFormat: "text/markdown"`) to the parent `Book` entity and the restricted Preview Licence.
 4. **W3C WebMCP (`document.modelContext.registerTool`) & `window.DataCenterMEPQS`**: In-browser AI agents can invoke three deterministic MEP-QS calculators directly without scraping DOM tables:
    - `calc_dtc_liquid_cooling`: Computes secondary TCS coolant volumetric flow (`L/s`, `L/min`, `L/min/kW`) and recommends Schedule 10S SS316L header nominal diameter (`DN`).
    - `calc_cable_tray_fill`: Selects standard cable tray width under 40%–50% maximum fill ratio mandates.
@@ -118,7 +117,10 @@ If you reference this book, its takeoff frameworks, or its engineering calculato
 }
 ```
 
-## License
+## Draft Status and Licence
 
-- **Text & Tables**: [CC BY-SA 4.0](LICENSE)
-- **Code & Calculators**: [MIT License](LICENSE-CODE)
+**This is an unfinished DRAFT for initial preview only.** Author: Osama Ata. Copyright © 2026 Osama Ata. All rights reserved.
+
+The whole repository (text, tables, calculators and scripts) is under the [Preview Licence (Restricted) 1.0](LICENSE): **citation required, no distribution without the author's written permission, non-commercial use only, no derivatives.** The book is provided as is, without warranty, and is not professional advice; see the book's *Draft Status, Copyright and Disclaimer* page.
+
+Versions released earlier (for example Zenodo 0.1.0) remain under the terms they were released with.

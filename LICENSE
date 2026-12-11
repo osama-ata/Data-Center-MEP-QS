@@ -1,25 +1,73 @@
-Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
-========================================================================
+Preview Licence (Restricted) 1.0
+Copyright (c) 2026 Osama Ata. All rights reserved.
 
-All book text, prose, tables, and documentation in this repository (excluding
-embedded code and software scripts, which are licensed under the MIT License in
-LICENSE-CODE) are licensed under the Creative Commons Attribution-ShareAlike
-4.0 International License.
+THIS IS NOT AN OPEN-SOURCE OR CREATIVE COMMONS LICENCE.
 
-To view a copy of this license, visit:
-https://creativecommons.org/licenses/by-sa/4.0/
-or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
+Scope
+-----
+This licence covers every file in this repository: book text, tables, figures,
+equations, calculators, scripts, build files and metadata (the "Work"). The Work
+is an unfinished DRAFT circulated for initial preview only.
 
-You are free to:
-- Share: copy and redistribute the material in any medium or format for any
-  purpose, even commercially.
-- Adapt: remix, transform, and build upon the material for any purpose, even
-  commercially.
+Limited permission
+------------------
+Subject to the conditions below, the author grants you a limited, personal,
+revocable, non-exclusive, non-transferable permission to read the Work and keep
+a copy for your own use.
 
-Under the following terms:
-- Attribution: You must give appropriate credit, provide a link to the license,
-  and indicate if changes were made.
-- ShareAlike: If you remix, transform, or build upon the material, you must
-  distribute your contributions under the same license as the original.
-- No additional restrictions: You may not apply legal terms or technological
-  measures that legally restrict others from doing anything the license permits.
+Conditions
+----------
+1. CITATION REQUIRED. Any quotation, summary, reference to, or use of the Work
+   must credit the author (Osama Ata) and cite the source: title, author, year,
+   version and where you obtained it. Do not remove or alter author, copyright
+   or draft notices.
+
+2. NO DISTRIBUTION. You may not copy, forward, upload, post, publish, sell,
+   share, or otherwise make the Work or any part of it available to any other
+   person, in any medium, without the author's prior written permission. This
+   includes sharing files, links to files, screenshots and extracts, and loading
+   the Work into public or shared repositories, datasets or AI training sets.
+
+3. NON-COMMERCIAL USE ONLY. You may not use the Work or any part of it for
+   commercial purposes, meaning any use primarily directed toward commercial
+   advantage or monetary compensation, including paid training, consulting
+   deliverables, paid products or services.
+
+4. NO DERIVATIVES. You may not translate, adapt, remix, transform, excerpt into
+   other works, or build upon the Work. Brief quotations with citation, where
+   permitted by applicable law (fair use, fair dealing, quotation exceptions),
+   are not restricted by this licence.
+
+5. PERMISSION REQUESTS. To obtain permission for anything outside this licence,
+   contact the author through the channel through which you received the Work.
+
+Termination
+-----------
+This permission ends automatically if you breach any condition, and the author
+may revoke it at any time by notice. All rights not expressly granted are
+reserved. Nothing here limits any right you have under applicable law that
+cannot be waived by contract. Copies of earlier versions that the author
+previously released under other terms remain subject to the terms in force when
+they were released.
+
+Disclaimer of warranty
+----------------------
+THE WORK IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING ACCURACY, COMPLETENESS, CURRENCY, FITNESS FOR A
+PARTICULAR PURPOSE, MERCHANTABILITY AND NON-INFRINGEMENT. THE AUTHOR DOES NOT
+GUARANTEE THAT THE CONTENT IS CORRECT OR SUITABLE FOR ANY PURPOSE. THE WORK IS
+NOT LEGAL, ENGINEERING, FINANCIAL, ACCOUNTING OR OTHER PROFESSIONAL ADVICE.
+
+Limitation of liability and waiver
+----------------------------------
+TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, THE AUTHOR IS NOT LIABLE FOR
+ANY LOSS OR DAMAGE OF ANY KIND (DIRECT, INDIRECT, INCIDENTAL, CONSEQUENTIAL,
+SPECIAL, LOSS OF PROFIT OR OTHERWISE) ARISING FROM USE OF OR RELIANCE ON THE
+WORK. BY USING THE WORK YOU ACCEPT ALL RISK OF DOING SO AND, TO THE EXTENT
+PERMITTED BY LAW, WAIVE ANY CLAIM AGAINST THE AUTHOR ARISING FROM IT. NOTHING
+HERE EXCLUDES LIABILITY THAT CANNOT BE EXCLUDED BY LAW.
+
+Third-party material
+--------------------
+Third-party names, marks, standards and contract forms belong to their owners
+and are referenced for identification only, without affiliation or endorsement.

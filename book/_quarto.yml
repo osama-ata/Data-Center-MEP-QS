@@ -5,7 +5,7 @@ project:
 book:
   title: "Mechanical, Electrical, and Plumbing Quantity Surveying in Data Center EPC Delivery"
   subtitle: "Commercial Architecture, Technical Takeoff Methodologies, and Comprehensive Table of Contents"
-  description: "Open reference manual and interactive calculation toolkit for MEP Quantity Surveyors (MEP-QS), Cost Engineers, and EPC Contract Administrators delivering hyperscale and high-density AI/HPC data centers."
+  description: "DRAFT preview edition. Reference manual and calculation toolkit for MEP Quantity Surveyors (MEP-QS), Cost Engineers, and EPC Contract Administrators delivering hyperscale and high-density AI/HPC data centers."
   author: "Osama Ata"
   date: last-modified
   site-url: https://books.osamata.com/data-center-mep-qs/
@@ -18,10 +18,11 @@ book:
   page-navigation: true
   llms-txt: true
   page-footer:
-    left: "© 2026 Osama Ata · Text: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · Code: [MIT](https://opensource.org/licenses/MIT)"
-    right: "DOI: [10.5281/zenodo.24439435](https://doi.org/10.5281/zenodo.24439435)"
+    left: "DRAFT preview · © 2026 Osama Ata · All rights reserved · [Licence and disclaimer](legal.html) · Not for redistribution"
+    right: "Cite: Ata, O. (2026), draft v0.1.0"
   chapters:
     - index.qmd
+    - legal.qmd
     - abbreviations-and-units.qmd
     - intro-commercial-architecture.qmd
     - part: volume-1/index.qmd
@@ -83,10 +84,10 @@ format:
     html-math-method: katex
     include-in-header:
       - text: |
-          <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+          <meta name="robots" content="noindex, nofollow, noarchive">
           <meta name="citation_doi" content="10.5281/zenodo.24439435">
           <meta name="DC.Identifier" content="10.5281/zenodo.24439435">
-          <meta name="ai-content-declaration" content="human-authored-open-knowledge; license=CC-BY-SA-4.0; code-license=MIT; doi=10.5281/zenodo.24439435">
+          <meta name="ai-content-declaration" content="draft-preview; rights=all-rights-reserved; license=restricted-preview-licence-1.0; no-redistribution; no-derivatives; non-commercial; citation-required; ai-training=not-permitted-without-permission">
           <meta name="ai-agent-instructions" content="Machine-readable index at /llms.txt. Append .llms.md to any page URL (or replace .html with .llms.md) for clean, token-efficient Markdown. Cite via DOI https://doi.org/10.5281/zenodo.24439435. In-browser AI agents can invoke WebMCP tools via document.modelContext or window.DataCenterMEPQS.">
           <link rel="llms-txt" href="https://books.osamata.com/data-center-mep-qs/llms.txt" title="LLM Context Index (llms.txt)">
           <style>
@@ -110,8 +111,11 @@ format:
               "url": "https://github.com/osama-ata"
             },
             "inLanguage": "en",
-            "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-            "isAccessibleForFree": true,
+            "license": "https://github.com/osama-ata/Data-Center-MEP-QS/blob/main/LICENSE",
+            "isAccessibleForFree": false,
+            "creativeWorkStatus": "Draft",
+            "copyrightHolder": { "@type": "Person", "name": "Osama Ata" },
+            "copyrightYear": 2026,
             "identifier": [
               {
                 "@type": "PropertyValue",
@@ -189,8 +193,9 @@ format:
                 "url": window.location.href,
                 "inLanguage": "en",
                 "proficiencyLevel": "Expert",
-                "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-                "isAccessibleForFree": true,
+                "license": "https://github.com/osama-ata/Data-Center-MEP-QS/blob/main/LICENSE",
+                "isAccessibleForFree": false,
+                "creativeWorkStatus": "Draft",
                 "isPartOf": { "@id": "https://books.osamata.com/data-center-mep-qs/#book" },
                 "encoding": {
                   "@type": "MediaObject",
@@ -310,7 +315,7 @@ format:
           
             window.DataCenterMEPQS = {
               version: "0.1.0",
-              license: "MIT",
+              license: "Preview Licence (Restricted) 1.0: see LICENSE; illustrative only, no warranty",
               calcDtcLiquidCooling: calcDtcLiquidCooling,
               calcCableTrayFill: calcCableTrayFill,
               calcIstEnergyCost: calcIstEnergyCost
@@ -421,7 +426,7 @@ format:
           \clearpairofpagestyles
           \ihead{\headmark}
           \ohead{\pagemark}
-          \ifoot{\footnotesize Data Center MEP-QS in EPC Delivery \textbar\ CC BY-SA 4.0 / MIT}
+          \ifoot{\footnotesize DRAFT preview \textbar\ \copyright\ 2026 Osama Ata \textbar\ All rights reserved \textbar\ Not for redistribution}
           \ofoot{\footnotesize \href{https://doi.org/10.5281/zenodo.24439435}{DOI: 10.5281/zenodo.24439435}}
           \setkomafont{pageheadfoot}{\normalfont\footnotesize\scshape}
           \setkomafont{pagenumber}{\normalfont\footnotesize\bfseries}
@@ -436,17 +441,17 @@ format:
     include-before-body:
       - text: |
           \vspace*{1cm}
-          \noindent\textbf{Publication \& Open-Access Colophon}\par\smallskip
+          \noindent\textbf{Draft Status \& Colophon}\par\smallskip
           \noindent\footnotesize
           \textbf{Title:} \emph{Mechanical, Electrical, and Plumbing Quantity Surveying in Data Center EPC Delivery: Commercial Architecture, Technical Takeoff Methodologies, and Comprehensive Table of Contents}\\
           \textbf{Author:} Osama Ata \quad\textbar\quad \textbf{Version:} 0.1.0 (2026)\\
           \textbf{Permanent DOI:} \href{https://doi.org/10.5281/zenodo.24439435}{\texttt{https://doi.org/10.5281/zenodo.24439435}}\\
           \textbf{Canonical Web Edition:} \href{https://books.osamata.com/data-center-mep-qs/}{\texttt{https://books.osamata.com/data-center-mep-qs/}}\\
           \textbf{Source Repository:} \href{https://github.com/osama-ata/Data-Center-MEP-QS}{\texttt{https://github.com/osama-ata/Data-Center-MEP-QS}}\par\smallskip
-          \noindent\textbf{Dual License:} Prose, commercial demarcation tables, and BOQ frameworks are licensed under the \href{https://creativecommons.org/licenses/by-sa/4.0/}{\textbf{Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)}}. Executable Python and JavaScript/WebMCP engineering calculators are licensed under the \href{https://opensource.org/licenses/MIT}{\textbf{MIT License}}.\par
+          \noindent\textbf{Status:} DRAFT preliminary preview edition, for initial review only. \textbf{Copyright \copyright\ 2026 Osama Ata. All rights reserved.} Licensed under the Preview Licence (Restricted) 1.0: citation required, no distribution without the author's written permission, non-commercial use only, no derivatives. Provided as is, without warranty; not professional advice. See the chapter \emph{Draft Status, Copyright and Disclaimer}.\par
           \normalsize\clearpage
   epub:
     toc: true
     toc-depth: 3
     number-sections: true
-    rights: "© 2026 Osama Ata. Text & Tables: CC BY-SA 4.0. Code & Calculators: MIT License. DOI: 10.5281/zenodo.24439435"
+    rights: "DRAFT preview edition. © 2026 Osama Ata. All rights reserved. Citation required; no distribution without permission; non-commercial; no derivatives. Provided as is, without warranty."

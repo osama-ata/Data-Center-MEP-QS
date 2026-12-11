@@ -1,0 +1,59 @@
+# Draft Status, Copyright and Disclaimer {.unnumbered}
+
+::: {.callout-warning title="DRAFT: preliminary preview edition"}
+**Mechanical, Electrical, and Plumbing Quantity Surveying in Data Center EPC Delivery** is an **unfinished draft (version 0.1.0, 10 December 2026)**, circulated for **initial preview only**. It is incomplete, has not been fully reviewed, and may contain errors, gaps and inconsistencies. It may change substantially or be withdrawn without notice. Do not treat it as final, authoritative or citable as a finished work.
+:::
+
+## Engineering and cost content
+
+Calculators, rates, ratios, takeoff methods, benchmarks and worked examples are **illustrative**. They are **not** design calculations, certified quantities, cost estimates, bids or valuations, and must **not** be used for design, safety-critical decisions, tendering, pricing or contract administration without independent verification by a suitably qualified and licensed professional against the project's actual contract, drawings, specifications, codes and local regulations.
+
+## Standards, contract forms and trademarks
+
+Standards, codes and contract forms (for example FIDIC, RICS NRM2, CSI, ASHRAE, Uptime Institute, BICSI, NFPA, ISO) are cited and paraphrased for discussion. Their names and marks belong to their owners; this book is not affiliated with or endorsed by them and does not reproduce their text. Confirm current editions and local amendments.
+
+## Software and calculators
+
+Embedded calculators and scripts are provided "as is" for illustration, under the same licence as the text. Outputs may be wrong; verify before use.
+
+## Author and copyright
+
+**Author:** Osama Ata.
+
+Copyright © 2026 Osama Ata. **All rights reserved**, except for the limited permission below.
+
+## Licence (Preview Licence)
+
+You may read this draft and keep it for your own personal use, **on these conditions**:
+
+1. **Citation required.** Any quotation, summary, reference or use of this work must credit the author and cite the source (title, author, year, version and where you obtained it). Do not remove or alter author, copyright or draft notices.
+2. **No distribution.** You may not copy, forward, upload, post, publish, sell, share or otherwise make this work, or any part of it, available to anyone else, in any medium, **without the author's prior written permission**. This includes sharing files, links to files, screenshots and extracts, and loading the text into public or shared repositories, datasets or AI training sets.
+3. **Non-commercial use only.** You may not use this work, or any part of it, for commercial purposes: no sale, paid training or consulting material, paid products or services, or any use primarily directed at commercial advantage or monetary compensation.
+4. **No derivatives.** You may not translate, adapt, remix, excerpt into other works, transform or build upon this work. Brief quotations with citation, as permitted by applicable law (fair use, fair dealing or quotation exceptions), are not affected.
+5. **Permission.** To request permission for anything outside these terms, contact the author through the channel through which you received this draft.
+
+This permission is **revocable** and **non-transferable**, and ends automatically if you breach these conditions. Nothing here transfers any right in the work to you. Any rights not expressly granted are reserved. Nothing in these terms limits any right you have under applicable law that cannot be waived by contract.
+
+## Disclaimer of warranties
+
+This draft is provided **"as is" and "as available", without warranty of any kind**, express or implied, including accuracy, completeness, currency, fitness for a particular purpose, merchantability and non-infringement. The author does **not guarantee** that the content is correct, complete, up to date or suitable for any purpose.
+
+## Not professional advice
+
+This work is for general information and education only. It is **not** legal, contractual, engineering, financial, accounting, tax, audit or other professional advice, and creates **no** advisory, professional or client relationship. Obtain advice from a suitably qualified professional for your own circumstances before acting on anything here.
+
+## Limitation of liability and waiver
+
+To the fullest extent permitted by applicable law, the author is **not liable** for any loss or damage of any kind (direct, indirect, incidental, consequential, special, loss of profit, loss of opportunity or otherwise) arising from the use of, or reliance on, this work or its absence of accuracy, even if advised of the possibility of such loss. **By using this draft you accept all risk of doing so and, to the extent permitted by law, waive any claim against the author arising from your use of or reliance on it.** Nothing here excludes liability that cannot be excluded by law.
+
+## Third-party material and independence
+
+Names, marks and standards of third parties remain the property of their owners and are used for identification only, without endorsement. Views expressed are the author's own and do not represent any employer, client, institution or professional body.
+
+## Errors and feedback
+
+Please report errors and suggestions to the author through the channel through which you received this draft. Corrections are welcome but do not give you any rights in the work.
+
+## How to cite this draft
+
+> Ata, O. (2026). *Mechanical, Electrical, and Plumbing Quantity Surveying in Data Center EPC Delivery* (version 0.1.0, draft preview edition). Unpublished manuscript. Not for redistribution.

@@ -33,15 +33,14 @@ The research and outline baseline lives in [Data Center MEP-QS Outline.md](Data%
 
 ### Decision 1: Authoring & Multi-Format Publishing Engine — Quarto Book (`book/_quarto.yml`)
 - **Choice:** Quarto (`.qmd`) book project (`project: type: book`, output directory `_book`).
-- **Why:** The book combines multi-volume hierarchy (7 Volumes as Parts, 24 numbered Chapters), LaTeX thermodynamic and electrical equations (`$$...$$`), wide multi-column BOQ and demarcation pipe tables, cross-references (`{#eq-*}`, `{#tbl-*}`, `{#sec-*}`), BibTeX citations, and executable Python calculation blocks. Quarto builds a searchable HTML website, a print-ready A4 LaTeX PDF (`documentclass: scrreprt`, `papersize: a4`, `25mm` normal margins, `scrlayer-scrpage` running headers/footers with chapter title, page number, CC BY-SA 4.0 / MIT license, and DOI `10.5281/zenodo.24439435`, plus `fvextra` line wrapping on both `Highlighting` code blocks and `verbatim` output blocks), and an EPUB from a single source tree.
+- **Why:** The book combines multi-volume hierarchy (7 Volumes as Parts, 24 numbered Chapters), LaTeX thermodynamic and electrical equations (`$$...$$`), wide multi-column BOQ and demarcation pipe tables, cross-references (`{#eq-*}`, `{#tbl-*}`, `{#sec-*}`), BibTeX citations, and executable Python calculation blocks. Quarto builds a searchable HTML website, a print-ready A4 LaTeX PDF (`documentclass: scrreprt`, `papersize: a4`, `25mm` normal margins, `scrlayer-scrpage` running headers/footers with chapter title, page number, draft notice and restricted licence, and DOI `10.5281/zenodo.24439435`, plus `fvextra` line wrapping on both `Highlighting` code blocks and `verbatim` output blocks), and an EPUB from a single source tree.
 - **Math rendering:** Uses KaTeX (`html-math-method: katex`) for fast, deterministic client-side and agent-parseable math rendering.
 
-### Decision 2: Dual Licensing & Citability (`LICENSE`, `LICENSE-CODE`, `CITATION.cff`)
-- **Choice:**
-  - **Prose, Tables, and Documentation:** Creative Commons Attribution-ShareAlike 4.0 International (**CC BY-SA 4.0**) in [LICENSE](LICENSE).
-  - **Code, Scripts, and Embedded Calculators:** **MIT License** in [LICENSE-CODE](LICENSE-CODE).
-  - **Academic / Industry Citability:** [CITATION.cff](CITATION.cff) (CFF 1.2.0) at the root for GitHub and Zenodo DOI (`10.5281/zenodo.24439435`) citation integration.
-- **Why:** CC BY-SA 4.0 ensures the Body of Knowledge and its derivatives remain open, while MIT allows quantity surveyors and engineers to freely embed the Python and JavaScript calculation functions into commercial estimating workbooks, BIM scripts, and ERP tools without copyleft friction.
+### Decision 2: Restricted Preview Licence & Citability (`LICENSE`, `CITATION.cff`)
+- **Choice:** One licence for everything (text, tables, calculators, scripts): **Preview Licence (Restricted) 1.0** in [LICENSE](LICENSE): all rights reserved; citation required; no distribution without the author's written permission; non-commercial only; no derivatives. Author is always **Osama Ata**. The book is marked **DRAFT** (cover subtitle, PDF footer, HTML footer, `book/legal.qmd`).
+  - **Citability:** [CITATION.cff](CITATION.cff) (CFF 1.2.0) at the root. Zenodo DOI `10.5281/zenodo.24439435` belongs to the earlier 0.1.0 release.
+- **Why:** The draft is circulated for initial preview only. Earlier releases made under CC BY-SA 4.0 / MIT cannot be recalled; do not describe the book as open, CC or MIT anywhere. `LICENSE-CODE` was removed.
+- **Rule:** Do not publish or push the book (the Cloudflare deploy workflow publishes it publicly) without the author's explicit approval.
 
 ### Decision 3: Two-Tier BibTeX Citation Architecture (`book/references.bib`)
 - **Choice:** [book/references.bib](book/references.bib) is partitioned into:
@@ -64,9 +63,9 @@ To ensure the rendered HTML site is natively consumable by LLM crawlers, coding 
    - Every `.qmd` file in `book/` carries a concise 1–2 sentence `description` and `categories` array in its YAML frontmatter. Quarto uses these fields to populate the page summaries in `/llms.txt` and `<meta name="description">`.
 3. **HTML `<head>` Markdown Alternate Discovery & Crawler Directives:**
    - Every page injects `<link rel="llms-txt" href="https://books.osamata.com/data-center-mep-qs/llms.txt">` and dynamically attaches `<link rel="alternate" type="text/markdown" href="<current-page>.llms.md">`.
-   - Includes `<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">`, `<meta name="ai-content-declaration">`, and `<meta name="ai-agent-instructions">`.
+   - Includes `<meta name="robots" content="noindex, nofollow">`, `<meta name="ai-content-declaration">`, and `<meta name="ai-agent-instructions">`.
 4. **Dual Schema.org JSON-LD (`Book` + `TechArticle`):**
-   - Every HTML page embeds a site-wide `schema.org/Book` JSON-LD block (`@id: https://books.osamata.com/data-center-mep-qs/#book`, `license: CC-BY-SA-4.0`, `isAccessibleForFree: true`) and a page-specific `schema.org/TechArticle` JSON-LD block (`proficiencyLevel: "Expert"`) whose `encoding` property points directly to the page's `text/markdown` `.llms.md` URL.
+   - Every HTML page embeds a site-wide `schema.org/Book` JSON-LD block (`@id: https://books.osamata.com/data-center-mep-qs/#book`, `license` pointing to the repository `LICENSE`, `isAccessibleForFree: false`) and a page-specific `schema.org/TechArticle` JSON-LD block (`proficiencyLevel: "Expert"`) whose `encoding` property points directly to the page's `text/markdown` `.llms.md` URL.
 5. **W3C WebMCP (`document.modelContext.registerTool`) & Semantic DOM Hooks (`data-agent-*`):**
    - Registers `calc_dtc_liquid_cooling`, `calc_cable_tray_fill`, and `calc_ist_energy_and_fuel` via the W3C Web Model Context Protocol (`document.modelContext.registerTool` / `navigator.modelContext.registerTool`) with full JSON Schema `inputSchema` and `annotations: { readOnlyHint: true }`, plus a fallback on `window.DataCenterMEPQS`.
    - Applies modern web accessibility and agent landmarks: `<html lang="en">`, `data-agent-role="primary-technical-content"` on `<main>`, `data-agent-component="boq-or-commercial-matrix"` on `<table>` elements, automatic `scope="col"` on all `<thead> <th>` cells, and `tabindex="0" role="region" aria-label="..."` on scrollable `<pre>` code/calculation blocks.
@@ -86,8 +85,7 @@ Data-Center-MEP-QS/
 ├── CITATION.cff            # Citation metadata (CFF 1.2.0)
 ├── CONTRIBUTING.md         # Human contributor & authoring guidelines
 ├── Data Center MEP-QS Outline.md  # Original research outline & works cited baseline
-├── LICENSE                 # CC BY-SA 4.0 (Book text, prose, tables)
-├── LICENSE-CODE            # MIT License (Code, calculators, scripts)
+├── LICENSE                 # Preview Licence (Restricted) 1.0, covers everything
 ├── README.md               # Repository overview & quick start
 ├── wip/                    # Staging area, never rendered (see wip/README.md)
 │   ├── README.md           # Status levels & promotion checklist

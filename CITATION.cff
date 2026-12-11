@@ -16,7 +16,8 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24439435
     description: "Zenodo Version 0.1.0 DOI"
-license: CC-BY-SA-4.0
+license-url: "https://github.com/osama-ata/Data-Center-MEP-QS/blob/main/LICENSE"
+abstract: "DRAFT preview edition for initial review only. All rights reserved; see LICENSE (citation required, no distribution, non-commercial, no derivatives)."
 repository-code: "https://github.com/osama-ata/Data-Center-MEP-QS"
 url: "https://books.osamata.com/data-center-mep-qs/"
 keywords:
