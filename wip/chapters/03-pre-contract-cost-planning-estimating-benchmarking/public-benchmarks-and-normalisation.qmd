@@ -1,0 +1,100 @@
+---
+status: raw
+target: book/volume-1/03-pre-contract-cost-planning-estimating-benchmarking.qmd
+under: "## Establishing the cost baseline: Functional area metrics (\\$/m², \\$/ft²) versus capacity metrics (\\$/kW, \\$/MW IT critical load)"
+sources:
+  - tt2026dcci
+  - tt2025dcci
+  - cw2026dccostguide
+  - jll2026dcoutlook
+  - meed2026khaznaajman
+  - saudigulf2026humainmis
+  - dcd2025hyperion
+  - businesswire2025vantagefrontier
+  - msft2026fairwater
+owner: claude-code
+---
+
+<!--
+EDITOR NOTES (delete on promotion)
+1. Status is raw, not sourced: three points below carry no key yet.
+   (a) the dirham and riyal fixed rates to the dollar, (b) the Saudi
+   VAT rate, (c) the Turner & Townsend methodology note that taxes are
+   excluded and the 2025 figures are priced at one date. Each needs a
+   primary source before this moves to sourced.
+2. Conflict to resolve before promotion. The platform's research table
+   gives the Turner & Townsend 2025 US average as 10.8 with a range of
+   9.5 to 13.3, and the 2026-27 US average as 12.08 with no range. The
+   ontology knowledge graph (kg-costing-valuation-2026.ttl) attaches
+   the 9.5 to 13.3 range to the 2026-27 figure. Check the publisher
+   page. This draft quotes only the averages.
+3. The 15-project register, with sources and confidence grades, lives in
+   the platform (pcp.osamata.com/portfolio/benchmarks) and in the
+   ontology (examples/kg-public-project-costs-2026.ttl). Figures there
+   are public and unaudited. Do not copy the whole register into the
+   book; use the five comparable records below as worked examples.
+-->
+
+## Using published cost per MW: scope first, then adjustment
+
+A published cost per megawatt is only a benchmark for a project if both
+state the same scope. @tbl-public-benchmarks shows why. The headline
+figures differ by more than the markets do, because the publications
+count different things.
+
+| Benchmark | Market and year | \$M per MW | What it covers |
+| :--- | :--- | ---: | :--- |
+| Turner & Townsend [@tt2026dcci] | United States, 2026-27 | 12.08 | Construction only |
+| Turner & Townsend [@tt2025dcci] | Saudi Arabia, 2025 | 11.34 | Construction only |
+| Turner & Townsend [@tt2025dcci] | UAE, 2025 | 9.24 | Construction only |
+| Cushman & Wakefield [@cw2026dccostguide] | US and Canada, 2026 | 17.6 | All-in greenfield, including land and utilities |
+| JLL [@jll2026dcoutlook] | Global, 2026 | 11.3 | Shell and core |
+
+: Published cost per MW of IT load, as stated by each publisher {#tbl-public-benchmarks}
+
+Compare like with like in this order: scope, tax, currency, date,
+location, size. Do not compare a 2025 figure for one market with a
+2026-27 figure for another: take location factors from one publication
+and one vintage.
+
+### Worked example 1: a contract value is not a development cost
+
+Press coverage of the 100 MW Khazna QAJ1 data centre in Ajman reports a
+cost of about AED 1 billion [@meed2026khaznaajman]. At the fixed
+dirham-dollar rate that is about \$272 million, or \$2.72 million per MW.
+The 2025 UAE construction benchmark is \$9.24 million per MW
+[@tt2025dcci], so the project reads at about 29% of the benchmark.
+A contractor-level contract value that covers part of the works, not the
+whole build, explains a gap of that size better than a bargain does; the
+press report does not itemise the scope, so treat the 29% as a prompt to
+find the scope, not as a finding.
+
+### Worked example 2: tax basis before currency
+
+The signed value reported for the HUMAIN expansion by Al Moammar
+Information Systems is SAR 8.77 billion including VAT for 250 MW, with
+works released by work order so that the value is a ceiling
+[@saudigulf2026humainmis]. That is about \$2.33 billion, or \$9.33
+million per MW, against \$11.34 million per MW for Saudi Arabia
+[@tt2025dcci]. The two do not yet describe the same thing: the contract
+figure includes VAT and the benchmark excludes taxes, and a sensible
+reading takes the VAT out first. The reported capacity also matters: if
+only 200 MW is new, the same value is \$11.67 million per MW
+[@saudigulf2026humainmis].
+
+### Worked example 3: announced investment
+
+Headline investments announced for very large campuses, such as the
+Louisiana joint venture reported at \$27 billion [@dcd2025hyperion],
+the Texas campus announced at \$25 billion
+[@businesswire2025vantagefrontier], or the first Wisconsin facility
+[@msft2026fairwater], are announced figures, not audited costs. Their
+scope is not itemised, so a cost per MW from them is an indication of
+the order of magnitude and must carry the label "announced".
+
+### Pooling several projects
+
+To state one cost per MW for a group, add the costs and add the
+capacities, then divide: $\sum \text{cost} \div \sum \text{MW}$. Never
+average the per-project ratios, which gives a small project the same
+weight as a large one.
